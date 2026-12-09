@@ -1,12 +1,7 @@
 /* 
-
-Journey Template 
-http://www.templatemo.com/tm-511-journey
-
 Primary color (light blue)  : #69c6ba
 Highlight color (pink)		: #c66995
 --------------------------------------
-
 */
 body {
 	font-family: 'Open Sans', Helvetica, Arial, sans-serif;
@@ -145,8 +140,9 @@ p:last-child { margin-bottom: 0; }
 .tm-down-arrow-link { 
     color: white;
     background-color: #69c6ba;
+    font-weight:30px ;
     border-radius: 50%;
-    padding: 10px 15px;
+    padding: 20px 20px;
     margin-top: 0px;
     display: inline-block;
 }
