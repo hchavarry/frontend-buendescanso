@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi cuenta | Buen Descanso</title>
+    <link rel="stylesheet" href="../css/usuario.css">
+    <script src="../scripts/usuario.js" defer></script>
+</head>
+<body>
+
+    <main class="contenedor">
+        <section class="panel-usuario">
+
+            <div class="encabezado">
+                <h1>Buen Descanso</h1>
+                <p>Tu próxima estadía comienza acá.</p>
+            </div>
+
+            <div class="pestanas">
+                <button id="btnLogin" class="pestana activa" type="button">
+                    Iniciar sesión
+                </button>
+
+                <button id="btnRegistro" class="pestana" type="button">
+                    Registrarse
+                </button>
+            </div>
+
+            <!-- FORMULARIO LOGIN -->
+            <form id="formLogin" class="formulario">
+
+                <h2>¡Qué bueno verte!</h2>
+                <p>Ingresá a tu cuenta para continuar.</p>
+
+                <label for="emailLogin">Email</label>
+                <input
+                    type="email"
+                    id="emailLogin"
+                    placeholder="ejemplo@email.com"
+                    required
+                >
+
+                <label for="contrasenaLogin">Contraseña</label>
+                <input
+                    type="password"
+                    id="contrasenaLogin"
+                    placeholder="Tu contraseña"
+                    required
+                >
+
+                <button type="submit" class="boton-principal">
+                    Iniciar sesión
+                </button>
+
+            </form>
+
+            <!-- FORMULARIO REGISTRO -->
+            <form id="formRegistro" class="formulario oculto">
+
+                <h2>Crear cuenta</h2>
+                <p>Completá tus datos para registrarte.</p>
+
+                <div class="grupo-doble">
+                    <div>
+                        <label for="nombre">Nombre</label>
+                        <input
+                            type="text"
+                            id="nombre"
+                            placeholder="Tu nombre"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="apellido">Apellido</label>
+                        <input
+                            type="text"
+                            id="apellido"
+                            placeholder="Tu apellido"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <label for="emailRegistro">Email</label>
+                <input
+                    type="email"
+                    id="emailRegistro"
+                    placeholder="ejemplo@email.com"
+                    required
+                >
+
+                <label for="telefono">Teléfono</label>
+                <input
+                    type="tel"
+                    id="telefono"
+                    placeholder="1123456789"
+                >
+
+                <label for="contrasenaRegistro">Contraseña</label>
+                <input
+                    type="password"
+                    id="contrasenaRegistro"
+                    placeholder="Mínimo 8 caracteres"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit" class="boton-principal">
+                    Crear cuenta
+                </button>
+
+            </form>
+
+            <p id="mensaje" class="mensaje" role="status"></p>
+
+        </section>
+    </main>
+
+</body>
+</html>
