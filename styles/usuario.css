@@ -1,0 +1,287 @@
+
+/* ========================================
+   BUEN DESCANSO - LOGIN Y REGISTRO
+   Colores principales:
+   Verde agua: #69c6ba
+   Rosa:       #c66995
+======================================== */
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    color: #333;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 10% 15%, rgba(105, 198, 186, 0.18), transparent 35%),
+        radial-gradient(circle at 90% 85%, rgba(198, 105, 149, 0.12), transparent 35%),
+        #f3f6f6;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.contenedor {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+}
+
+/* TARJETA */
+
+.panel-usuario {
+    width: 100%;
+    max-width: 470px;
+    background: #fff;
+    padding: 42px;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.09);
+    border: 1px solid rgba(105, 198, 186, 0.15);
+    animation: aparecer 0.5s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.encabezado h1 {
+    color: #398f83;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
+}
+
+.encabezado p {
+    color: #888;
+    font-size: 14px;
+}
+
+/* PESTAÑAS */
+
+.pestanas {
+    display: flex;
+    gap: 8px;
+    padding: 5px;
+    background: #f2f6f5;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.pestana {
+    flex: 1;
+    padding: 12px 8px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #777;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.pestana:hover {
+    color: #398f83;
+}
+
+.pestana.activa {
+    background: #69c6ba;
+    color: white;
+    box-shadow: 0 3px 10px rgba(105, 198, 186, 0.3);
+}
+
+/* FORMULARIOS */
+
+.formulario h2 {
+    font-size: 23px;
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.formulario > p {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+/* LABELS */
+
+.formulario label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #555;
+    margin: 17px 0 8px;
+}
+
+/* INPUTS */
+
+.formulario input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dedede;
+    border-radius: 8px;
+    background: #fafbfb;
+    color: #333;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.formulario input::placeholder {
+    color: #aaa;
+}
+
+.formulario input:hover {
+    border-color: #b5dcd6;
+}
+
+.formulario input:focus {
+    background: white;
+    border-color: #69c6ba;
+    box-shadow: 0 0 0 3px rgba(105, 198, 186, 0.15);
+}
+
+/* AUTOCOMPLETADO DEL NAVEGADOR */
+
+.formulario input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px white inset;
+    -webkit-text-fill-color: #333;
+}
+
+/* NOMBRE Y APELLIDO */
+
+.grupo-doble {
+    display: flex;
+    gap: 14px;
+}
+
+.grupo-doble > div {
+    flex: 1;
+    min-width: 0;
+}
+
+/* BOTÓN PRINCIPAL */
+
+.boton-principal {
+    width: 100%;
+    padding: 14px;
+    margin-top: 28px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #69c6ba, #48a99c);
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(105, 198, 186, 0.25);
+}
+
+.boton-principal:hover {
+    background: linear-gradient(135deg, #c66995, #ae507d);
+    box-shadow: 0 5px 15px rgba(198, 105, 149, 0.25);
+    transform: translateY(-2px);
+}
+
+.boton-principal:active {
+    transform: translateY(0);
+}
+
+.boton-principal:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* MENSAJES */
+
+.mensaje {
+    min-height: 20px;
+    margin-top: 20px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.mensaje.error {
+    color: #d34d61;
+}
+
+.mensaje.exito {
+    color: #398f83;
+}
+
+/* ELEMENTOS OCULTOS */
+
+.oculto {
+    display: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 520px) {
+
+    .contenedor {
+        padding: 20px 14px;
+    }
+
+    .panel-usuario {
+        padding: 30px 22px;
+        border-radius: 14px;
+    }
+
+    .encabezado h1 {
+        font-size: 26px;
+    }
+
+    .formulario h2 {
+        font-size: 21px;
+    }
+
+    .grupo-doble {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .panel-usuario {
+        padding: 25px 17px;
+    }
+
+    .pestana {
+        font-size: 12px;
+    }
+}
