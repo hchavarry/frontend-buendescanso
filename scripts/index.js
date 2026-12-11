@@ -416,23 +416,33 @@ const hoteles = [{
 /* crea los elementos del option de las camas ,q se muestra en el inicio de las paginas  */
 function formularios() {
     const puntero = document.getElementById("inputRoom")
+    const puntero_2 = document.getElementById("inputAdult")
+    const puntero_3 = document.getElementById("inputChildren")
     let i;
-    for(i=1;i<10;i++){
+    for(i=0;i<10;i++){
+        const opciones = document.createElement("option");
         const opciones_habitaciones = document.createElement("option")
+        const opciones_chicos = document.createElement("option");
+        opciones.value = i;
+        opciones.textContent= i;
 
         opciones_habitaciones.value = i ;
-        if (i==1){
-          opciones_habitaciones.textContent = `${i} Cama` ;
+        opciones_habitaciones.textContent = i === 0 ? "cualquier cantidad" : `${i} cama${i > 1 ? "s" : ""}` ;
+        
+        opciones_chicos.value = i
+        opciones_chicos.textContent = i;
+        
+        if (puntero) puntero.appendChild(opciones_habitaciones);
+
+        if (puntero_3) puntero_3.appendChild(opciones);
+        
+        if (i!=0 && puntero_2){
+            puntero_2.appendChild(opciones_chicos);
         }
-        else{
-          opciones_habitaciones.textContent = `${i} Camas` ;
-        }
-        puntero.appendChild(opciones_habitaciones);
+        ;
 
     }
 }
-/* crea con el innerHTML crea codigo adentro del index 
-hardcodeado ahi, rotando entre todo lo q esta dentro de provincias */
 function mostrar_descripcion(provincias){
   const contenedor = document.getElementById("tm-section-2");
   let i;
