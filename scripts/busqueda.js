@@ -8,13 +8,14 @@
   const STORAGE_KEY = "buendescanso_busqueda";
 
   function hoyISO() {
-    return new Date().toISOString().slice(0, 10);
+    // Usamos la fecha local, no UTC, para no corrernos un día de noche.
+    return formatoFecha(new Date());
   }
 
   function sumarDiasISO(dias) {
     const d = new Date();
     d.setDate(d.getDate() + dias);
-    return d.toISOString().slice(0, 10);
+    return formatoFecha(d);
   }
 
   function formatoFecha(date) {
@@ -25,10 +26,16 @@
     return `${y}-${m}-${day}`;
   }
 
-  function parseISO(valor) {
+  function convertirFechaISOaDate(valor) {
     if (!valor) return null;
     const d = new Date(valor + "T00:00:00");
     return isNaN(d.getTime()) ? null : d;
+  }
+
+  function sumarDias(fecha, dias) {
+    const d = new Date(fecha);
+    d.setDate(d.getDate() + dias);
+    return d;
   }
 
   function guardarFiltro(filtro) {
@@ -62,9 +69,20 @@
     const inputSalida = document.getElementById("inputCheckOut");
     if (!inputIngreso || !inputSalida) return;
 
+    const hoy = convertirFechaISOaDate(hoyISO());
     const guardado = leerFiltroGuardado();
-    const ingresoInicial = parseISO(guardado?.fecha_ingreso) || parseISO(sumarDiasISO(1));
-    const salidaInicial = parseISO(guardado?.fecha_salida) || parseISO(sumarDiasISO(3));
+
+    // Fechas iniciales: las guardadas o, si no hay, mañana y pasado mañana.
+    // Si la fecha guardada ya pasó, arrancamos desde mañana.
+    let ingresoInicial = convertirFechaISOaDate(guardado?.fecha_ingreso) || convertirFechaISOaDate(sumarDiasISO(1));
+    if (!ingresoInicial || ingresoInicial < hoy) {
+      ingresoInicial = convertirFechaISOaDate(sumarDiasISO(1));
+    }
+
+    let salidaInicial = convertirFechaISOaDate(guardado?.fecha_salida);
+    if (!salidaInicial || salidaInicial <= ingresoInicial) {
+      salidaInicial = sumarDias(ingresoInicial, 1);
+    }
 
     // Si la librería datepicker está disponible, la usamos (calendario visual).
     // Si no, dejamos el input como type="date" (fallback nativo).
@@ -82,39 +100,49 @@
       inputIngreso.style.backgroundColor = "#fff";
       inputSalida.style.backgroundColor = "#fff";
 
-      const pickerSalida = datepicker(inputSalida, {
-        minDate: new Date(hoyISO() + "T00:00:00"),
+      let pickerSalida;
+
+      // La salida siempre debe ser al menos un día posterior al ingreso.
+      function actualizarMinimoSalida(desdeIngreso) {
+        const minimo = sumarDias(desdeIngreso, 1);
+        pickerSalida.minDate = minimo;
+
+        const salidaActual = convertirFechaISOaDate(inputSalida.value);
+        const salidaElegida = salidaActual && salidaActual > desdeIngreso
+          ? salidaActual
+          : minimo;
+
+        // setDate vuelve a dibujar el calendario para aplicar el nuevo mínimo.
+        pickerSalida.setDate(salidaElegida);
+      }
+
+      const pickerIngreso = datepicker(inputIngreso, {
+        minDate: hoy,
+        dateSelected: ingresoInicial,
+        formatter: (input, date) => { input.value = formatoFecha(date); },
+        onSelect: (instancia) => {
+          actualizarMinimoSalida(instancia.dateSelected);
+        },
+        position: "bl",
+      });
+
+      pickerSalida = datepicker(inputSalida, {
+        minDate: sumarDias(ingresoInicial, 1),
         dateSelected: salidaInicial,
         formatter: (input, date) => { input.value = formatoFecha(date); },
         position: "bl",
       });
 
-      const pickerIngreso = datepicker(inputIngreso, {
-        minDate: new Date(hoyISO() + "T00:00:00"),
-        dateSelected: ingresoInicial,
-        formatter: (input, date) => {
-          input.value = formatoFecha(date);
-          // la salida no puede ser antes del ingreso + 1 día
-          const minSalida = new Date(date);
-          minSalida.setDate(minSalida.getDate() + 1);
-          pickerSalida.setMin(minSalida);
-          const actualSalida = parseISO(inputSalida.value);
-          if (!actualSalida || actualSalida <= date) {
-            pickerSalida.setDate(minSalida, true);
-          }
-        },
-      });
+      // Valores iniciales visibles y calendario de salida con el mínimo correcto.
+      pickerIngreso.setDate(ingresoInicial);
+      pickerSalida.setDate(salidaInicial);
 
-      // valores iniciales visibles
-      if (ingresoInicial) pickerIngreso.setDate(ingresoInicial, true);
-      if (salidaInicial) pickerSalida.setDate(salidaInicial, true);
-
-      // asegurar que al hacer click se abra el calendario (algunos estilos lo ocultan)
+      // Al hacer click en el input, abrimos el calendario.
       [inputIngreso, inputSalida].forEach((inp) => {
-        inp.addEventListener('focus', () => inp.click());
+        inp.addEventListener("click", () => inp.focus());
       });
 
-      // exponer por si se quiere depurar
+      // Exponer por si se quiere depurar
       window.__pickers = { ingreso: pickerIngreso, salida: pickerSalida };
     } else {
       // Fallback: calendario nativo del navegador
@@ -122,12 +150,11 @@
       inputSalida.type = "date";
       inputIngreso.min = hoyISO();
       inputSalida.min = sumarDiasISO(1);
-      inputIngreso.value = guardado?.fecha_ingreso || sumarDiasISO(1);
-      inputSalida.value = guardado?.fecha_salida || sumarDiasISO(3);
+      inputIngreso.value = formatoFecha(ingresoInicial);
+      inputSalida.value = formatoFecha(salidaInicial);
       inputIngreso.addEventListener("change", () => {
         if (inputIngreso.value) {
-          const minSalida = parseISO(inputIngreso.value);
-          minSalida.setDate(minSalida.getDate() + 1);
+          const minSalida = sumarDias(convertirFechaISOaDate(inputIngreso.value), 1);
           const minStr = formatoFecha(minSalida);
           inputSalida.min = minStr;
           if (!inputSalida.value || inputSalida.value <= inputIngreso.value) {

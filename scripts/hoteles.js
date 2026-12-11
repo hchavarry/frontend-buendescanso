@@ -36,8 +36,13 @@ function parseISO(valor) {
   const d = new Date(valor + "T00:00:00");
   return isNaN(d.getTime()) ? null : d;
 }
-function hoyISO() { return new Date().toISOString().slice(0,10); }
-function sumarDiasISO(dias){ const d=new Date(); d.setDate(d.getDate()+dias); return d.toISOString().slice(0,10); }
+function hoyISO() { return formatoFecha(new Date()); }
+function sumarDiasISO(dias){ const d=new Date(); d.setDate(d.getDate()+dias); return formatoFecha(d); }
+function sumarDias(fecha, dias) {
+  const d = new Date(fecha);
+  d.setDate(d.getDate() + dias);
+  return d;
+}
 
 function completarFormulario(filtro) {
   document.getElementById("filtro-destino").value = filtro.destino || "";
@@ -59,35 +64,71 @@ function completarFormulario(filtro) {
   const salida = document.getElementById("filtro-salida");
 
   if (typeof datepicker === "function") {
-    const salidaInicial = parseISO(filtro.fecha_salida) || parseISO(sumarDiasISO(3));
-    const ingresoInicial = parseISO(filtro.fecha_ingreso) || parseISO(sumarDiasISO(1));
+    const hoy = parseISO(hoyISO());
+    let ingresoInicial = parseISO(filtro.fecha_ingreso) || parseISO(sumarDiasISO(1));
+    if (!ingresoInicial || ingresoInicial < hoy) ingresoInicial = parseISO(sumarDiasISO(1));
+
+    let salidaInicial = parseISO(filtro.fecha_salida);
+    if (!salidaInicial || salidaInicial <= ingresoInicial) salidaInicial = sumarDias(ingresoInicial, 1);
+
     ingreso.readOnly = true; salida.readOnly = true;
     ingreso.style.cursor = 'pointer'; salida.style.cursor = 'pointer'; ingreso.style.backgroundColor='#fff'; salida.style.backgroundColor='#fff';
-    const pickerSalida = datepicker(salida, {
-      minDate: new Date(hoyISO() + "T00:00:00"),
+
+    let pickerSalida;
+
+    // La salida siempre debe ser al menos un día posterior al ingreso.
+    function actualizarMinimoSalida(desdeIngreso) {
+      const minimo = sumarDias(desdeIngreso, 1);
+      pickerSalida.minDate = minimo;
+
+      const salidaActual = parseISO(salida.value);
+      const salidaElegida = salidaActual && salidaActual > desdeIngreso
+        ? salidaActual
+        : minimo;
+
+      pickerSalida.setDate(salidaElegida);
+    }
+
+    const pickerIngreso = datepicker(ingreso, {
+      minDate: hoy,
+      dateSelected: ingresoInicial,
+      formatter: (input, date) => { input.value = formatoFecha(date); },
+      onSelect: (instancia) => {
+        actualizarMinimoSalida(instancia.dateSelected);
+      },
+      position: "bl",
+    });
+    pickerSalida = datepicker(salida, {
+      minDate: sumarDias(ingresoInicial, 1),
       dateSelected: salidaInicial,
       formatter: (input, date) => { input.value = formatoFecha(date); },
       position: "bl",
     });
-    const pickerIngreso = datepicker(ingreso, {
-      minDate: new Date(hoyISO() + "T00:00:00"),
-      dateSelected: ingresoInicial,
-      formatter: (input, date) => {
-        input.value = formatoFecha(date);
-        const minSalida = new Date(date);
-        minSalida.setDate(minSalida.getDate() + 1);
-        pickerSalida.setMin(minSalida);
-        const actualSalida = parseISO(salida.value);
-        if (!actualSalida || actualSalida <= date) pickerSalida.setDate(minSalida, true);
-      },
-      position: "bl",
-    });
-    if (ingresoInicial) pickerIngreso.setDate(ingresoInicial, true);
-    if (salidaInicial) pickerSalida.setDate(salidaInicial, true);
+
+    pickerIngreso.setDate(ingresoInicial);
+    pickerSalida.setDate(salidaInicial);
   } else {
+    let ingresoFallback = parseISO(filtro.fecha_ingreso) || parseISO(sumarDiasISO(1));
+    if (!ingresoFallback || ingresoFallback < parseISO(hoyISO())) {
+      ingresoFallback = parseISO(sumarDiasISO(1));
+    }
+    let salidaFallback = parseISO(filtro.fecha_salida);
+    if (!salidaFallback || salidaFallback <= ingresoFallback) {
+      salidaFallback = sumarDias(ingresoFallback, 1);
+    }
+
     ingreso.type = "date"; salida.type = "date";
-    ingreso.value = filtro.fecha_ingreso || sumarDiasISO(1);
-    salida.value = filtro.fecha_salida || sumarDiasISO(3);
+    ingreso.min = hoyISO();
+    salida.min = formatoFecha(sumarDias(ingresoFallback, 1));
+    ingreso.value = formatoFecha(ingresoFallback);
+    salida.value = formatoFecha(salidaFallback);
+
+    ingreso.addEventListener("change", () => {
+      if (!ingreso.value) return;
+      const minStr = formatoFecha(sumarDias(parseISO(ingreso.value), 1));
+      salida.min = minStr;
+      if (!salida.value || salida.value <= ingreso.value) salida.value = minStr;
+    });
   }
 }
 
