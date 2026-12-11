@@ -1,0 +1,157 @@
+.perfil {
+    max-width: 860px;
+    padding: 38px;
+}
+
+.perfil .encabezado {
+    margin-bottom: 30px;
+}
+
+.volver {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #398f83;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.volver:hover {
+    color: #c66995;
+}
+
+.datos-usuario,
+.reservas-usuario {
+    padding: 24px;
+    border: 1px solid #e8efed;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.reservas-usuario {
+    margin-top: 20px;
+}
+
+.titulo-seccion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.etiqueta {
+    color: #398f83;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.titulo-seccion h2 {
+    margin-top: 4px;
+    color: #333;
+    font-size: 22px;
+}
+
+.datos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0;
+}
+
+.datos-grid dt {
+    margin-bottom: 5px;
+    color: #888;
+    font-size: 12px;
+}
+
+.datos-grid dd {
+    overflow-wrap: anywhere;
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.boton-secundario,
+.boton-reserva {
+    display: inline-block;
+    padding: 10px 14px;
+    border: 1px solid #69c6ba;
+    border-radius: 8px;
+    background: #fff;
+    color: #398f83;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.boton-secundario:hover,
+.boton-reserva:hover {
+    background: #69c6ba;
+    color: #fff;
+}
+
+.estado-reservas {
+    margin: 0;
+    color: #777;
+    line-height: 1.5;
+}
+
+.estado-reservas.error {
+    color: #d34d61;
+}
+
+.lista-reservas {
+    display: grid;
+    gap: 12px;
+}
+
+.reserva-item {
+    padding: 17px;
+    border: 1px solid #e8efed;
+    border-left: 4px solid #69c6ba;
+    border-radius: 9px;
+    background: #fbfdfc;
+}
+
+.reserva-item h3 {
+    margin-bottom: 12px;
+    color: #398f83;
+    font-size: 16px;
+}
+
+.reserva-detalles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+    color: #555;
+    font-size: 13px;
+}
+
+.reserva-detalles strong {
+    color: #333;
+}
+
+@media (max-width: 600px) {
+    .perfil {
+        padding: 25px 18px;
+    }
+
+    .datos-usuario,
+    .reservas-usuario {
+        padding: 18px 15px;
+    }
+
+    .titulo-seccion {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .datos-grid,
+    .reserva-detalles {
+        grid-template-columns: 1fr;
+    }
+}

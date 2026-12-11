@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi perfil | Buen Descanso</title>
+    <link rel="stylesheet" href="styles/usuario.css">
+    <link rel="stylesheet" href="styles/perfil.css">
+    <script src="scripts/perfil.js" defer></script>
+</head>
+<body>
+    <main class="contenedor">
+        <section class="panel-usuario perfil">
+            <header class="encabezado">
+                <a class="volver" href="index.html">← Volver al inicio</a>
+                <h1>Buen Descanso</h1>
+                <p>Tu cuenta y tus próximas estadías.</p>
+            </header>
+
+            <section class="datos-usuario" aria-labelledby="tituloPerfil">
+                <div class="titulo-seccion">
+                    <div>
+                        <span class="etiqueta">MI CUENTA</span>
+                        <h2 id="tituloPerfil">Mi perfil</h2>
+                    </div>
+                    <button id="btnCerrarSesion" class="boton-secundario" type="button">Cerrar sesión</button>
+                </div>
+                <dl class="datos-grid">
+                    <div>
+                        <dt>Nombre</dt>
+                        <dd id="perfilNombre">—</dd>
+                    </div>
+                    <div>
+                        <dt>Apellido</dt>
+                        <dd id="perfilApellido">—</dd>
+                    </div>
+                    <div>
+                        <dt>Email</dt>
+                        <dd id="perfilEmail">—</dd>
+                    </div>
+                    <div>
+                        <dt>Teléfono</dt>
+                        <dd id="perfilTelefono">—</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section class="reservas-usuario" aria-labelledby="tituloReservas">
+                <div class="titulo-seccion">
+                    <div>
+                        <span class="etiqueta">TUS ESTADÍAS</span>
+                        <h2 id="tituloReservas">Mis reservas</h2>
+                    </div>
+                    <a class="boton-reserva" href="reservas.html">Hacer una reserva</a>
+                </div>
+                <p id="mensajeReservas" class="estado-reservas" role="status" aria-live="polite">
+                    Cargando tus reservas...
+                </p>
+                <div id="listaReservas" class="lista-reservas"></div>
+            </section>
+        </section>
+    </main>
+</body>
+</html>
