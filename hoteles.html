@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hoteles disponibles - El Buen Descanso</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/datepicker.css"/>
+    <link rel="stylesheet" href="css/templatemo-style.css">
+    <link rel="stylesheet" href="styles/styles.css">
+    <style>
+      .filtros-resumen { background:#fff; padding:20px; border-radius:4px; margin-bottom:20px; overflow: visible; }
+      .filtros-resumen .form-control { margin-bottom:10px; }
+      .filtros-resumen form, .filtros-resumen .row, .filtros-resumen [class*="col-"] { overflow: visible; }
+      .hotel-card { background:#fff; border-radius:4px; overflow:hidden; margin-bottom:20px; box-shadow:0 2px 8px rgba(0,0,0,.08); height:100%; }
+      .hotel-card img { width:100%; height:220px; object-fit:cover; background:#eee; }
+      .hotel-card-body { padding:18px; }
+      .hotel-card .precio { font-size:1.2rem; font-weight:700; color:#ee5057; }
+      .hotel-card .meta { color:#666; font-size:.95rem; }
+      .badge-camas { display:inline-block; background:#f5f5f5; padding:4px 10px; border-radius:20px; margin-right:6px; margin-bottom:6px; font-size:.85rem; }
+      #estado-resultados { margin: 20px 0; }
+      .qs-datepicker { z-index: 99999 !important; }
+    </style>
+</head>
+<body>
+    <div class="tm-main-content" id="top">
+        <div class="tm-top-bar-bg"></div>
+        <div class="tm-top-bar" id="tm-top-bar">
+            <div class="container">
+                <div class="row">
+                    <nav class="navbar navbar-expand-lg narbar-light">
+                        <a class="navbar-brand mr-auto" href="index.html">
+                            <img src="img/logo_buen_descanso.png" id="logo" alt="Logo">
+                            El Buen descanso
+                        </a>
+                        <button type="button" id="nav-toggle" class="navbar-toggler collapsed" data-toggle="collapse" data-target="#mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div id="mainNav" class="collapse navbar-collapse tm-bg-white">
+                            <ul class="navbar-nav ml-auto">
+                                <li class="nav-item"><a class="nav-link" href="index.html">inicio</a></li>
+                                <li class="nav-item"><a class="nav-link active" href="hoteles.html">hoteles</a></li>
+                                <li class="nav-item"><a class="nav-link" href="usuario.html">Registrarse / Iniciar Sesion</a></li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <div class="tm-page-wrap mx-auto">
+            <section class="p-5 tm-container-outer tm-bg-gray">
+                <div class="container">
+                    <h2 class="text-uppercase mb-4">Hoteles disponibles</h2>
+
+                    <!-- Resumen / edición rápida del filtro (mantiene la info para la página de hotel) -->
+                    <div class="filtros-resumen">
+                        <form id="form-filtros" class="row">
+                            <div class="col-md-3">
+                                <label for="filtro-destino">Destino</label>
+                                <input type="text" class="form-control" id="filtro-destino" name="destino" placeholder="Ciudad, provincia u hotel">
+                            </div>
+                            <div class="col-md-2">
+                                <label for="filtro-ingreso">Ingreso</label>
+                                <input type="text" class="form-control" id="filtro-ingreso" name="fecha_ingreso" autocomplete="off" placeholder="Ingreso">
+                            </div>
+                            <div class="col-md-2">
+                                <label for="filtro-salida">Salida</label>
+                                <input type="text" class="form-control" id="filtro-salida" name="fecha_salida" autocomplete="off" placeholder="Salida">
+                            </div>
+                            <div class="col-md-2">
+                                <label for="filtro-camas">Camas (mín.)</label>
+                                <select class="form-control" id="filtro-camas" name="camas"></select>
+                            </div>
+                            <div class="col-md-3 d-flex align-items-end">
+                                <button type="submit" class="btn btn-primary tm-btn btn-block text-uppercase">Buscar</button>
+                            </div>
+                        </form>
+                        <p id="filtro-error" class="text-danger mt-2" style="display:none;"></p>
+                    </div>
+
+                    <div id="estado-resultados" class="alert alert-info">Cargando hoteles disponibles...</div>
+                    <div class="row" id="lista-hoteles"></div>
+                </div>
+            </section>
+
+            <footer class="tm-container-outer">
+                <h3 class="mb-0">integrantes</h3>
+                <ul class="mb-0">
+                    <li>nombre1</li>
+                    <li>nombre2</li>
+                    <li>nombre3</li>
+                    <li>nombre4</li>
+                    <li><a href="index.html">inicio</a></li>
+                </ul>
+            </footer>
+        </div>
+    </div>
+
+    <script src="js/jquery-1.11.3.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/datepicker.min.js"></script>
+    <script src="js/jquery.singlePageNav.min.js"></script>
+    <script src="js/jquery.scrollTo.min.js"></script>
+    <script src="scripts/hoteles.js"></script>
+</body>
+</html>
