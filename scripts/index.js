@@ -417,22 +417,14 @@ const hoteles = [{
 function formularios() {
     const puntero = document.getElementById("inputRoom")
     let i;
-    for(i=1;i<10;i++){
+    for(i=0;i<10;i++){
         const opciones_habitaciones = document.createElement("option")
-
         opciones_habitaciones.value = i ;
-        if (i==1){
-          opciones_habitaciones.textContent = `${i} Cama` ;
-        }
-        else{
-          opciones_habitaciones.textContent = `${i} Camas` ;
-        }
-        puntero.appendChild(opciones_habitaciones);
+        opciones_habitaciones.textContent = i === 0 ? "cualquier cantidad" : `${i} cama${i > 1 ? "s" : ""}` ;
 
+        if (puntero) puntero.appendChild(opciones_habitaciones);
     }
 }
-/* crea con el innerHTML crea codigo adentro del index 
-hardcodeado ahi, rotando entre todo lo q esta dentro de provincias */
 function mostrar_descripcion(provincias){
   const contenedor = document.getElementById("tm-section-2");
   let i;
