@@ -10,3 +10,26 @@ body {
     border-radius: 0.5rem;
     box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.08);
 }
+
+.reserva-info {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: #f5f7fa;
+    border-radius: 0.25rem;
+}
+
+.reserva-info p {
+    margin-bottom: 0.25rem;
+}
+
+.reserva-info p:last-child {
+    margin-bottom: 0;
+}
+
+#mensaje.error {
+    color: #b00020;
+}
+
+#mensaje.exito {
+    color: #087f23;
+}
