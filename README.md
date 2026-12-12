@@ -6,12 +6,11 @@ Es un sitio estático hecho con HTML, CSS y JavaScript (sin framework ni build).
 
 Repositorio del backend:
 <https://github.com/hchavarry/backend-buendescanso>
+<https://github.com/hchavarry/frontend-buendescanso>
 
-Esta versión del README corresponde a la rama `implementacion-filtro-busqueda`, que agrega el formulario de búsqueda con calendario y la página de resultados con el filtro aplicado.
+## Levantar todo con Docker 
 
-## Levantar todo con Docker (recomendado)
-
-El proyecto completo (base + backend + frontend) se levanta con un solo comando desde el repo del backend.
+El proyecto completo (base + backend + frontend) se levanta con un solo comando desde el repo del backend. Esta es la forma principal de ejecutarlo y no necesita Neon ni una base externa.
 
 Requisito: tener los dos repos clonados al lado:
 
@@ -48,6 +47,8 @@ docker compose logs -f frontend
 > Si se modifica algún archivo del frontend, hay que reconstruir la imagen con `docker compose up --build`.
 
 ## Desarrollo sin Docker (alternativa)
+
+Esto es opcional. La forma oficial de ejecutar el proyecto es con `docker compose up --build`.
 
 También se puede servir el frontend por separado, con el backend corriendo en `http://localhost:3000`.
 
@@ -114,18 +115,20 @@ Si el frontend se sirve desde otro puerto, el navegador va a bloquear las llamad
    GET http://localhost:3000/api/hoteles/<id_hotel>
    ```
 
+> La búsqueda no distingue mayúsculas de minúsculas ni tildes: `Junin`, `junín` y `JUNÍN` encuentran el mismo hotel.
+
 ### Probar una búsqueda directo desde la URL
 
 Con el backend y el frontend levantados (con Docker o manualmente):
 
 ```text
-http://localhost:5500/hoteles.html?destino=Bariloche&fecha_ingreso=2026-12-10&fecha_salida=2026-12-14&camas=1
+http://localhost:5500/hoteles.html?destino=Junin&fecha_ingreso=2026-12-10&fecha_salida=2026-12-14&camas=1
 ```
 
-Con los datos de prueba:
+Con los datos de prueba del compose:
 
-- **Bariloche del 10 al 14 de diciembre:** la habitación 101 tiene una reserva confirmada, así que solo debería aparecer la 102.
-- **Bariloche del 15 al 17 de diciembre:** deberían aparecer las dos habitaciones.
+- **Junín del 10 al 14 de diciembre:** la habitación 101 tiene una reserva confirmada, así que solo debería aparecer la 102.
+- **Junín del 15 al 17 de diciembre:** deberían aparecer las dos habitaciones.
 - **Mendoza:** tiene una habitación libre en esas fechas.
 
 Si no se envían fechas, `hoteles.html` pide `GET /api/hoteles` y muestra todos los hoteles que coincidan con el destino, sin comprobar disponibilidad.
@@ -133,7 +136,7 @@ Si no se envían fechas, `hoteles.html` pide `GET /api/hoteles` y muestra todos 
 Para comprobar qué está devolviendo la API sin pasar por la página:
 
 ```bash
-curl "http://localhost:3000/api/habitaciones/disponibles?destino=Bariloche&fecha_ingreso=2026-12-10&fecha_salida=2026-12-14"
+curl "http://localhost:3000/api/habitaciones/disponibles?destino=Junin&fecha_ingreso=2026-12-10&fecha_salida=2026-12-14"
 ```
 
 Y para verlo en la base de datos, revisar el README del backend o el archivo `backend-buendescanso/db/consultas_utiles.sql`.
@@ -158,5 +161,6 @@ Dockerfile                 -> imagen Nginx para el stack completo
 - **"No se pudo conectar con el backend":** el backend no está levantado o no responde en `http://localhost:3000`. Probarlo con `curl http://localhost:3000/api/hoteles`.
 - **Error de CORS:** el frontend se está sirviendo desde un puerto que no está permitido. Usar 5500 o agregar el puerto en `src/app.js` del backend.
 - **No aparecen resultados:** revisar que las fechas sean válidas, que la fecha de salida sea posterior a la de ingreso y que los scripts de `db/` se hayan cargado en la base que está usando el backend.
+- **No aparecen los mismos datos que en Neon:** el `docker compose` usa su propia base local. Neon es opcional y puede no estar sincronizado con los cambios del repo.
 - **La API apunta a otro puerto:** la URL `http://localhost:3000/api` está escrita directamente en `scripts/hoteles.js`, `scripts/hotel.js` y `scripts/api.js`. Si cambia el puerto del backend, hay que actualizarla en esos archivos.
 - **El compose no encuentra el frontend:** el `docker-compose.yml` del backend espera que esta carpeta se llame `frontend-buendescanso` y esté al lado de `backend-buendescanso`. Si cambió el nombre, ajustar `build.context` en el compose.

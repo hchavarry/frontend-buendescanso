@@ -149,7 +149,7 @@
       inputIngreso.type = "date";
       inputSalida.type = "date";
       inputIngreso.min = hoyISO();
-      inputSalida.min = sumarDiasISO(1);
+      inputSalida.min = formatoFecha(sumarDias(ingresoInicial, 1));
       inputIngreso.value = formatoFecha(ingresoInicial);
       inputSalida.value = formatoFecha(salidaInicial);
       inputIngreso.addEventListener("change", () => {

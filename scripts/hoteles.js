@@ -36,6 +36,14 @@ function parseISO(valor) {
   const d = new Date(valor + "T00:00:00");
   return isNaN(d.getTime()) ? null : d;
 }
+// Deja el texto en minúsculas y sin tildes para comparar destinos.
+// Ejemplo: "Junín" y "Junin" quedan igual.
+function normalizarTexto(valor) {
+  return String(valor || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
 function hoyISO() { return formatoFecha(new Date()); }
 function sumarDiasISO(dias){ const d=new Date(); d.setDate(d.getDate()+dias); return formatoFecha(d); }
 function sumarDias(fecha, dias) {
@@ -284,11 +292,11 @@ async function buscarYMostrar(filtro) {
       if (!resp.ok) throw new Error(data.error || "No se pudo cargar la lista de hoteles.");
       let hoteles = data;
       if (filtro.destino) {
-        const d = filtro.destino.toLowerCase();
+        const d = normalizarTexto(filtro.destino);
         hoteles = hoteles.filter(h =>
-          (h.nombre || "").toLowerCase().includes(d) ||
-          (h.ciudad || "").toLowerCase().includes(d) ||
-          (h.provincia || "").toLowerCase().includes(d)
+          normalizarTexto(h.nombre).includes(d) ||
+          normalizarTexto(h.ciudad).includes(d) ||
+          normalizarTexto(h.provincia).includes(d)
         );
       }
       const grupos = hoteles.map(h => ({
@@ -342,11 +350,11 @@ async function buscarYMostrar(filtro) {
         if (!resp2.ok) throw new Error(data2.error || "No se pudo cargar hoteles.");
         let hoteles = data2;
         if (filtro.destino) {
-          const d = filtro.destino.toLowerCase();
+          const d = normalizarTexto(filtro.destino);
           hoteles = hoteles.filter(h =>
-            (h.nombre || "").toLowerCase().includes(d) ||
-            (h.ciudad || "").toLowerCase().includes(d) ||
-            (h.provincia || "").toLowerCase().includes(d)
+            normalizarTexto(h.nombre).includes(d) ||
+            normalizarTexto(h.ciudad).includes(d) ||
+            normalizarTexto(h.provincia).includes(d)
           );
         }
         const grupos = hoteles.map(h => ({
