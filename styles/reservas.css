@@ -1,29 +1,140 @@
 body {
-    background: #f5f7fa;
+    background: #f3f7f6;
+    color: #263238;
+}
+
+.tm-main-content {
+    min-height: 100vh;
+}
+
+.reserva-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 119px);
+    padding: 3.5rem 1rem;   
 }
 
 .reserva-card {
-    max-width: 640px;
-    margin: 3rem auto;
-    padding: 2rem;
-    background: #fff;
-    border-radius: 0.5rem;
-    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 720px;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    background: #ffffff;
+    border: 1px solid rgba(105, 198, 186, 0.18);
+    border-radius: 1rem;
+    box-shadow: 0 1.25rem 3.5rem rgba(38, 50, 56, 0.12);
+}
+
+.reserva-heading {
+    margin-bottom: 2rem;
+}
+
+.reserva-heading h1 {
+    margin: 0.35rem 0 0.75rem;
+    color: #263238;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.reserva-heading p {
+    max-width: 530px;
+    margin: 0;
+    color: #66757a;
+    font-size: 1rem;
+}
+
+.reserva-eyebrow {
+    color: #4aa99d;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
 }
 
 .reserva-info {
-    margin-bottom: 1.5rem;
-    padding: 1rem;
-    background: #f5f7fa;
-    border-radius: 0.25rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    background: #dceae7;
+    border: 1px solid #dceae7;
+    border-radius: 0.75rem;
+}
+
+.reserva-info-item {
+    padding: 1rem 1.1rem;
+    background: #f7fbfa;
+}
+
+.reserva-info-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: #4aa99d;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 .reserva-info p {
-    margin-bottom: 0.25rem;
+    margin: 0;
+    color: #263238;
+    font-size: 0.95rem;
+    font-weight: 600;
 }
 
-.reserva-info p:last-child {
-    margin-bottom: 0;
+#formReserva label {
+    margin-bottom: 0.45rem;
+    color: #3d4a4e;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+#formReserva .form-control {
+    height: 3.2rem;
+    border: 1px solid #ced8d6;
+    border-radius: 0.55rem;
+    color: #263238;
+    font-size: 1rem;
+}
+
+#formReserva .form-control:focus {
+    border-color: #69c6ba;
+    box-shadow: 0 0 0 0.2rem rgba(105, 198, 186, 0.2);
+}
+
+#formReserva .form-control[readonly] {
+    background: #f3f7f6;
+}
+
+#btnConfirmarReserva {
+    min-height: 3.25rem;
+    margin-top: 0.5rem;
+    border: 0;
+    border-radius: 0.55rem;
+    background: #69c6ba;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+#btnConfirmarReserva:hover:not(:disabled),
+#btnConfirmarReserva:focus:not(:disabled) {
+    background: #c66995;
+}
+
+#btnConfirmarReserva:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.mensaje-reserva {
+    min-height: 1.5rem;
+    margin: 1rem 0 0;
+    font-size: 0.95rem;
+    font-weight: 600;
 }
 
 #mensaje.error {
@@ -32,4 +143,48 @@ body {
 
 #mensaje.exito {
     color: #087f23;
+}
+
+@media (max-width: 767px) {
+    .reserva-page {
+        align-items: flex-start;
+        padding: 2rem 1rem 3rem;
+    }
+
+    .reserva-info {
+        grid-template-columns: 1fr;
+    }
+
+    .reserva-info-item {
+        padding: 0.85rem 1rem;
+    }
+
+    #formReserva .form-row {
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    #formReserva .form-row > .form-group {
+        padding-right: 0;
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 991px) {
+    .tm-top-bar-bg {
+        height: 60px;
+    }
+
+    .reserva-page {
+        min-height: calc(100vh - 60px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
 }
