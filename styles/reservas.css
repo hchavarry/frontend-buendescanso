@@ -12,7 +12,7 @@ body {
     align-items: center;
     justify-content: center;
     min-height: calc(100vh - 119px);
-    padding: 3.5rem 1rem;   
+    padding: 3.5rem 1rem;
 }
 
 .reserva-card {
