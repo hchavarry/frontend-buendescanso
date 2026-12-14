@@ -1,0 +1,170 @@
+.card-detalle {
+    background: #fff;
+    border: 1px solid #e6e9ec;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.hotel-titulo-detalle {
+    font-size: 1.65rem;
+    font-weight: 700;
+}
+
+.icono-turquesa {
+    color: #69c6ba;
+}
+
+.link-volver {
+    color: #136f63;
+}
+
+.hotel-foto-principal {
+    max-height: 430px;
+    object-fit: cover;
+}
+
+.hotel-descripcion-texto {
+    line-height: 1.65;
+}
+
+.galeria-thumb {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.2s;
+    opacity: 0.78;
+}
+
+.galeria-thumb:hover {
+    opacity: 1;
+}
+
+.galeria-thumb.activa {
+    border-color: #69c6ba;
+    opacity: 1;
+}
+
+.badge-servicio {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #dff3f0;
+    color: #136f63;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+}
+
+.habitacion-card {
+    background: #fff;
+    border: 1px solid #e6e9ec;
+    border-radius: 8px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+}
+
+.habitacion-precio {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #222;
+}
+
+.badge-hab {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #f1f3f5;
+    color: #495057;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    margin-right: 6px;
+    margin-bottom: 6px;
+}
+
+.badge-desayuno {
+    background: #dff3f0;
+    color: #136f63;
+    font-weight: 600;
+}
+
+.hab-servicios-linea {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    color: #5f6c7b;
+    font-size: 0.85rem;
+}
+
+.btn-turquesa {
+    background-color: #69c6ba;
+    border-color: #69c6ba;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 9px 18px;
+}
+
+.btn-turquesa:hover {
+    background-color: #57b5a9;
+    border-color: #57b5a9;
+    color: #fff;
+}
+
+@media (min-width: 768px) {
+    .borde-precio {
+        border-left: 1px solid #eceff2;
+    }
+}
+
+/* Footer unificado del sitio */
+.footer-sitio {
+    background-color: #69c6ba;
+    color: #1f2933;
+    padding: 28px 24px 18px;
+}
+
+.footer-contenido {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.footer-titulo {
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    color: #102a43;
+}
+
+.footer-texto {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #1f2933;
+    margin-bottom: 8px;
+}
+
+.footer-lista {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+    font-size: 0.88rem;
+}
+
+.footer-lista li {
+    margin-bottom: 4px;
+    color: #1f2933;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(16, 42, 67, 0.22);
+    margin-top: 18px;
+    padding-top: 14px;
+    font-size: 0.82rem;
+    color: #102a43;
+}
