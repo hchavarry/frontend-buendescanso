@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Detalle del Hotel - El Buen Descanso</title>
+
+    <!-- mantengo los mismos estilos del template para que no cambie la estetica -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/templatemo-style.css">
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+
+<body>
+    <div class="tm-main-content" id="top">
+        <div class="tm-top-bar-bg"></div>
+        <div class="tm-top-bar" id="tm-top-bar">
+            <div class="container">
+                <div class="row">
+                    <nav class="navbar navbar-expand-lg narbar-light">
+                        <!-- el logo vuelve directo al inicio -->
+                        <a class="navbar-brand mr-auto" href="index.html">
+                            <img src="img/logo.png" id="logo" alt="Logo">
+                            El Buen descanso
+                        </a>
+                        <button type="button" id="nav-toggle" class="navbar-toggler collapsed" data-toggle="collapse" data-target="#mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div id="mainNav" class="collapse navbar-collapse tm-bg-white">
+                            <ul class="navbar-nav ml-auto">
+                                <!-- apunto los links al index para que se pueda volver desde aca -->
+                                <li class="nav-item">
+                                    <a class="nav-link" href="index.html">hogar</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="index.html#tm-section-2">mejores lugares</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="index.html#tm-section-3">lugares recomendados</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <div class="tm-page-wrap mx-auto">
+            <section class="p-5 tm-container-outer tm-bg-gray">
+                <div class="container">
+
+                    <!-- boton rapido para volver atras -->
+                    <div class="mb-4">
+                        <a href="index.html" class="btn btn-outline-secondary btn-sm">&larr; Volver a hoteles</a>
+                    </div>
+
+                    <!-- cartel que se muestra mientras carga el fetch o si hay algun error -->
+                    <div id="estado-carga" class="alert alert-info text-center">
+                        Cargando información del hotel...
+                    </div>
+
+                    <!-- ficha principal del hotel (arranca oculta hasta que responde el backend) -->
+                    <div id="detalle-hotel" style="display: none;">
+                        <div class="row mb-4 align-items-center">
+                            <div class="col-md-8">
+                                <h1 id="hotel-nombre" class="text-uppercase mb-1"></h1>
+                                <div id="hotel-estrellas" class="text-warning h4 mb-2"></div>
+                                <p id="hotel-ubicacion" class="text-muted mb-0"></p>
+                            </div>
+                        </div>
+
+                        <!-- foto principal del hotel -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <img id="hotel-foto" src="" alt="" class="img-fluid rounded w-100" style="max-height: 450px; object-fit: cover;">
+                            </div>
+                        </div>
+
+                        <!-- descripcion y servicios -->
+                        <div class="row mb-4">
+                            <div class="col-md-8 mb-3">
+                                <h3>Sobre el hotel</h3>
+                                <p id="hotel-descripcion" class="tm-text-gray"></p>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <h3>Servicios</h3>
+                                <ul id="hotel-servicios" class="list-inline"></ul>
+                            </div>
+                        </div>
+
+                        <!-- galeria de fotos extra si vienen cargadas en la base -->
+                        <div class="mb-5">
+                            <h3>Galería</h3>
+                            <div id="hotel-galeria" class="row"></div>
+                        </div>
+
+                        <hr class="my-5">
+
+                        <!-- espacio reservado para que el de habitaciones inyecte las cards y el boton de reservar -->
+                        <section id="seccion-habitaciones">
+                            <h2 class="text-uppercase mb-4">Habitaciones disponibles</h2>
+                            <div id="contenedor-habitaciones">
+                                <p class="text-muted">Próximamente disponible.</p>
+                            </div>
+                        </section>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- dejo el mismo footer que armaron en index.html -->
+            <footer class="tm-container-outer">
+                <h3 class="mb-0">integrantes</h3>
+                <ul class="mb-0">
+                    <li>nombre1</li>
+                    <li>nombre2</li>
+                    <li>nombre3</li>
+                    <li>nombre4</li>
+                    <li><a href="index.html">inicio</a></li>
+                </ul>
+            </footer>
+        </div>
+    </div>
+
+    <!-- dejo jquery, popper y bootstrap para que ande el menu hamburguesa en celular -->
+    <script src="js/jquery-1.11.3.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <!-- cargo mi script en vez de scripts.js para que no busque el buscador del inicio -->
+    <script src="scripts/hotel.js"></script>
+</body>
+</html>
