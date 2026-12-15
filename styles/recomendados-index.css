@@ -1,0 +1,328 @@
+/* =========================================================
+   PARTE 3: PROVINCIAS + HOTELES RECOMENDADOS + FOOTER
+   ========================================================= */
+.bd-recomendados-section {
+    background-color: #f4f5f7;
+    padding: 24px 0 64px;
+}
+
+.bd-recomendados-header {
+    margin-bottom: 24px;
+}
+
+.bd-recomendados-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 4px;
+    text-transform: none;
+}
+
+.bd-recomendados-header p {
+    font-size: 0.92rem;
+    color: #6b7280;
+    margin: 0;
+}
+
+#tm-section-3 {
+    max-width: 100% !important;
+    background: transparent !important;
+}
+
+/* ---------- BARRA DE PROVINCIAS ---------- */
+#tm-section-3 .tm-tabs-links {
+    display: grid !important;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+    background: transparent !important;
+    padding: 0 !important;
+    margin-bottom: 24px !important;
+}
+
+#tm-section-3 .tm-tab-link-li {
+    width: 100% !important;
+    list-style: none;
+}
+
+#tm-section-3 .tm-tab-link {
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 12px !important;
+    padding: 14px 8px !important;
+    height: 100%;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #1f2937 !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.04);
+    transition: all 0.2s ease;
+}
+
+#tm-section-3 .tm-tab-link img.png_img {
+    height: 34px !important;
+    width: auto !important;
+    object-fit: contain;
+    margin: 0 !important;
+    /* Las siluetas originales son blancas: las oscurecemos en estado inactivo */
+    filter: brightness(0) saturate(100%) invert(32%) sepia(12%) saturate(650%) hue-rotate(175deg);
+    transition: filter 0.2s ease;
+}
+
+#tm-section-3 .tm-tab-link:hover {
+    border-color: #c86d98 !important;
+    transform: translateY(-2px);
+}
+
+#tm-section-3 .tm-tab-link.active {
+    background: #c86d98 !important;
+    border-color: #c86d98 !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 16px rgba(200, 109, 152, 0.28);
+}
+
+#tm-section-3 .tm-tab-link.active img.png_img {
+    filter: brightness(0) invert(1) !important;
+}
+
+/* ---------- TARJETAS DE HOTELES RECOMENDADOS ---------- */
+#tm-section-3 .tm-recommended-place-wrap {
+    max-width: 100% !important;
+    padding: 0 !important;
+}
+
+#tm-section-3 .tm-recommended-place {
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 16px rgba(17, 24, 39, 0.06) !important;
+    padding: 18px !important;
+    margin-bottom: 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 20px !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#tm-section-3 .tm-recommended-place:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(17, 24, 39, 0.09) !important;
+}
+
+#tm-section-3 .tm-recommended-img {
+    width: 220px !important;
+    height: 150px !important;
+    object-fit: cover !important;
+    border-radius: 8px !important;
+    flex-shrink: 0;
+}
+
+#tm-section-3 .tm-recommended-description-box {
+    flex: 1 !important;
+    width: auto !important;
+    padding: 0 !important;
+}
+
+#tm-section-3 .tm-recommended-title {
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    color: #1f2937 !important;
+    margin-bottom: 4px !important;
+    text-transform: uppercase;
+}
+
+#tm-section-3 .tm-recommended-description-box .tm-text-highlight {
+    color: #d9534f !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    margin-bottom: 8px !important;
+}
+
+#tm-section-3 .tm-recommended-description-box .tm-text-gray {
+    color: #6b7280 !important;
+    font-size: 0.9rem !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+}
+
+#tm-section-3 .tm-recommended-price-box {
+    width: 195px !important;
+    min-width: 195px !important;
+    background: transparent !important;
+    background-image: none !important;
+    padding: 0 0 0 18px !important;
+    border-left: 1px solid #e5e7eb;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    text-decoration: none !important;
+}
+
+/* Elimina los triángulos/curvas viejas de TemplateMo */
+#tm-section-3 .tm-recommended-price-box::before,
+#tm-section-3 .tm-recommended-price-box::after {
+    display: none !important;
+    content: none !important;
+}
+
+#tm-section-3 .tm-recommended-price {
+    color: #1f2937 !important;
+    font-size: 1.35rem !important;
+    font-weight: 800 !important;
+    margin-bottom: 10px !important;
+}
+
+#tm-section-3 .tm-recommended-price-link {
+    background: #5bb5a2 !important;
+    color: #ffffff !important;
+    padding: 9px 16px !important;
+    border-radius: 8px !important;
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    margin: 0 !important;
+    transition: background-color 0.2s ease;
+}
+
+#tm-section-3 .tm-recommended-price-box:hover .tm-recommended-price-link {
+    background: #499e8c !important;
+}
+
+.bd-btn-especifico {
+    background: #ffffff !important;
+    color: #1f2937 !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 8px !important;
+    padding: 11px 24px !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    margin-top: 20px !important;
+    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.04);
+    transition: all 0.2s ease;
+}
+
+.bd-btn-especifico:hover {
+    border-color: #5bb5a2 !important;
+    color: #5bb5a2 !important;
+}
+
+/* ---------- FOOTER ---------- */
+.bd-footer {
+    background: #ffffff !important;
+    border-top: 1px solid #e5e7eb !important;
+    padding: 48px 0 24px !important;
+    color: #6b7280 !important;
+    text-align: left !important;
+}
+
+.bd-footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.bd-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 10px;
+}
+
+.bd-footer-logo img {
+    height: 32px;
+    width: auto;
+}
+
+.bd-footer-brand p {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    max-width: 320px;
+    margin: 0;
+    color: #6b7280;
+}
+
+.bd-footer-col h4 {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #1f2937;
+    margin-bottom: 12px;
+}
+
+.bd-footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.bd-footer-col li {
+    font-size: 0.88rem;
+    margin-bottom: 8px;
+    color: #6b7280;
+}
+
+.bd-footer-col a {
+    color: #6b7280;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.bd-footer-col a:hover {
+    color: #5bb5a2;
+}
+
+.bd-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 20px;
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 991px) {
+    #tm-section-3 .tm-tabs-links {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    #tm-section-3 .tm-recommended-place {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+
+    #tm-section-3 .tm-recommended-img {
+        width: 100% !important;
+        height: 190px !important;
+    }
+
+    #tm-section-3 .tm-recommended-price-box {
+        width: 100% !important;
+        border-left: none;
+        border-top: 1px solid #e5e7eb;
+        padding: 14px 0 0 !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+    }
+
+    .bd-footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bd-footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

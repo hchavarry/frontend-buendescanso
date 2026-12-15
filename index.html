@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,16 +8,30 @@
 
     <title>El buen descanso</title>
 
-    <link rel="stylesheet" href="css/bootstrap.min.css">                                      
-    <link rel="stylesheet" type="text/css" href="css/datepicker.css"/>
-    <link rel="stylesheet" type="text/css" href="slick/slick.css"/>
-    <link rel="stylesheet" type="text/css" href="slick/slick-theme.css"/>
-    <link rel="stylesheet" href="css/templatemo-style.css">  
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/datepicker.css" />
+    <link rel="stylesheet" type="text/css" href="slick/slick.css" />
+    <link rel="stylesheet" type="text/css" href="slick/slick-theme.css" />
+    <link rel="stylesheet" href="css/templatemo-style.css">
     <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/destinos-index.css">
+    <link rel="stylesheet" href="styles/recomendados-index.css">
     <style>
-      .tm-search-form, .tm-search-form .form-row, .tm-search-form .form-group { overflow: visible !important; }
-      .qs-datepicker { z-index: 99999 !important; }
-      #inputCheckIn, #inputCheckOut { background:#fff; cursor:pointer; }
+        .tm-search-form,
+        .tm-search-form .form-row,
+        .tm-search-form .form-group {
+            overflow: visible !important;
+        }
+
+        .qs-datepicker {
+            z-index: 99999 !important;
+        }
+
+        #inputCheckIn,
+        #inputCheckOut {
+            background: #fff;
+            cursor: pointer;
+        }
     </style>
 
 </head>
@@ -67,173 +82,181 @@
                                 <div class="tm-banner-header">
                                     <h1 class="text-uppercase tm-banner-title">comencemos</h1>
                                     <img src="img/dots-3.png" alt="Dots">
-                                    <p class="tm-banner-subtitle">la mejor pagina para encontrar tu lugar</p>      
-                                </div>    
-                            </div>                       
-                        </div> 
+                                    <p class="tm-banner-subtitle">La mejor pagina para encontrar tu lugar</p>
+                                </div>
+                            </div>
+                        </div>
                         <div class="row tm-banner-row" id="tm-section-search">
 
-                            <form action="hoteles.html" method="get" class="tm-search-form tm-section-pad-2" id="form-busqueda">
-                                <div class="form-row tm-search-form-row">                                
+                            <form action="hoteles.html" method="get" class="tm-search-form tm-section-pad-2"
+                                id="form-busqueda">
+                                <div class="form-row tm-search-form-row">
                                     <div class="form-group tm-form-group tm-form-group-pad tm-form-group-1">
                                         <label for="inputCity">elije tu destino</label>
-                                        <input name="destino" type="text" class="form-control" id="inputCity" placeholder="Ciudad, provincia u hotel..." autocomplete="on">
+                                        <input name="destino" type="text" class="form-control" id="inputCity"
+                                            placeholder="Ciudad, provincia u hotel..." autocomplete="on">
                                     </div>
                                     <div class="form-group tm-form-group tm-form-group-pad tm-form-group-1">
                                         <label for="inputRoom">cuantas camas</label>
                                         <select name="camas" class="form-control tm-select" id="inputRoom">
                                         </select>
                                     </div>
-                                </div> 
+                                </div>
                                 <div class="form-row tm-search-form-row">
 
                                     <div class="form-group tm-form-group tm-form-group-pad tm-form-group-3">
                                         <label for="inputCheckIn">fecha de ingreso</label>
-                                        <input name="fecha_ingreso" type="date" class="form-control" id="inputCheckIn" placeholder="Elegí la fecha de ingreso" autocomplete="off">
+                                        <input name="fecha_ingreso" type="date" class="form-control" id="inputCheckIn"
+                                            placeholder="Elegí la fecha de ingreso" autocomplete="off">
                                     </div>
                                     <div class="form-group tm-form-group tm-form-group-pad tm-form-group-3">
                                         <label for="inputCheckOut">fecha de salida</label>
-                                        <input name="fecha_salida" type="date" class="form-control" id="inputCheckOut" placeholder="Elegí la fecha de salida" autocomplete="off">
+                                        <input name="fecha_salida" type="date" class="form-control" id="inputCheckOut"
+                                            placeholder="Elegí la fecha de salida" autocomplete="off">
                                     </div>
                                     <div class="form-group tm-form-group tm-form-group-pad tm-form-group-1">
                                         <label for="btnSubmit">&nbsp;</label>
-                                        <button type="submit" class="btn btn-primary tm-btn tm-btn-search text-uppercase" id="btnSubmit">Buscar disponibilidad</button>
+                                        <button type="submit"
+                                            class="btn btn-primary tm-btn tm-btn-search text-uppercase"
+                                            id="btnSubmit">Buscar disponibilidad</button>
                                     </div>
-                                </div>                              
-                            </form>                             
+                                </div>
+                            </form>
 
-                        </div> 
-                    </div>                     
-                </div>                    
-            </section>
-
-            <section class="p-5 tm-container-outer tm-bg-gray">            
-                <div class="container">
-                    <div class="row">
-                        <div class="col-xs-12 mx-auto tm-about-text-wrap text-center">                        
-                            <h2 class="text-uppercase mb-4">tu <strong>DESCANSO</strong> es nuestra prioridad</h2>
-                            <p class="mb-4">Tenemos los mejores lugares para poder descansar tanto en solitario como con familias y/o amigos </p>
-                            <a href="#" class="text-uppercase btn-primary tm-btn">buscar</a>                              
                         </div>
                     </div>
-                </div>            
-            </section>
-            
-            <div class="tm-container-outer" id="tm-section-2">
-                
-            </div>        
-            <div class="tm-container-outer" id="tm-section-3" >
-                <ul class="nav nav-pills tm-tabs-links">
-                    <li class="tm-tab-link-li">
-                        <a href="#1a" data-toggle="tab" class="tm-tab-link">
-                            <img src="img/cordoba.png" alt="Image" class="png_img" >
-                            Cordoba
-                        </a>
-                    </li>
-                    <li class="tm-tab-link-li">
-                        <a href="#2a" data-toggle="tab" class="tm-tab-link">
-                            <img src="img/Formosa.png" alt="Image" class="png_img">
-                            Formosa
-                        </a>
-                    </li>
-                    <li class="tm-tab-link-li">
-                        <a href="#3a" data-toggle="tab" class="tm-tab-link">
-                            <img src="img/Tucuman.png" alt="Image" class="png_img">
-                            Tucuman
-                        </a>
-                    </li>
-                    <li class="tm-tab-link-li">
-                        <a href="#4a" data-toggle="tab" class="tm-tab-link active">
-                            <img src="img/Buenos_Aires.png" alt="Image" class="png_img">
-                            Buenos Aires
-                        </a>
-                    </li>
-                    <li class="tm-tab-link-li">
-                        <a href="#5a" data-toggle="tab" class="tm-tab-link">
-                            <img src="img/Tierra_Fuego.png" alt="Image" class="png_img">
-                            Tierra del fuego
-                        </a>
-                    </li>
-                    <li class="tm-tab-link-li">
-                        <a href="#6a" data-toggle="tab" class="tm-tab-link">
-                            <img src="img/Santa_Cruz.png" alt="Image" class="png_img">
-                            Santa Cruz
-                        </a>
-                    </li>
-                    <li class="tm-tab-link-li">
-                        <a href="#7a" data-toggle="tab" class="tm-tab-link">
-                            <img src="img/Santiago_Estero.png" alt="Image" class="png_img">
-                            Santiago Del Estero
-                        </a>
-                    </li>
-                </ul>
-                <div class="tab-content clearfix">
-                	
-
-                    <div class="tab-pane fade" id="1a">
-                        <div class="tm-recommended-place-wrap" id="Cordoba">                    
-
-                        
-                    </div>
-                    <a href="#" class="text-uppercase btn-primary tm-btn mx-auto tm-d-table">Quiero algo mas especifico</a> 
-                    
-                    </div>
-                    <div class="tab-pane fade" id="2a">
-
-                        <div class="tm-recommended-place-wrap" id="Formosa">                       
-
-                        
-                    </div>
-                    <a href="#" class="text-uppercase btn-primary tm-btn mx-auto tm-d-table">Quiero algo mas especifico</a>         
-                    </div>
-                    <div class="tab-pane fade" id="3a">
-
-                        <div class="tm-recommended-place-wrap" id ="Tucuman">                      
-
-                        
-                    </div>
-                    <a href="#" class="text-uppercase btn-primary tm-btn mx-auto tm-d-table">Quiero algo mas especifico</a> 
-                    </div>
-
-                    <div class="tab-pane fade show active" id="4a">
-
-                        <div class="tm-recommended-place-wrap" id="Buenos">                       
-
-                        
-                    </div>
-                    <a href="#" class="text-uppercase btn-primary tm-btn mx-auto tm-d-table">Quiero algo mas especifico</a>
-                    </div>
-
-                    <div class="tab-pane fade" id="5a">
-
-                        <div class="tm-recommended-place-wrap" id="Tierra">                        
-
-                        
-                    </div>
-                    <a href="#" class="text-uppercase btn-primary tm-btn mx-auto tm-d-table">Quiero algo mas especifico</a>    
-                    </div>
-            
-                    <div class="tab-pane fade" id="6a">
-
-                        <div class="tm-recommended-place-wrap" id="Santa">                      
-
-                    </div>
-                    <a href="#" class="text-uppercase btn-primary tm-btn mx-auto tm-d-table">Quiero algo mas especifico</a>
-                    </div>
-                  
-                    <div class="tab-pane fade" id="7a">
-
-                        <div class="tm-recommended-place-wrap" id="Santiago">                      
-
-                        
-                    </div>
-                    <a href="#" class="text-uppercase btn-primary tm-btn mx-auto tm-d-table">Quiero algo mas especifico</a>
                 </div>
-            </div>
+            </section>
+
+            <section class="p-5 tm-container-outer tm-bg-gray">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xs-12 mx-auto tm-about-text-wrap text-center">
+                            <h2 class="text-uppercase mb-4">tu <strong>DESCANSO</strong> es nuestra prioridad</h2>
+                            <p class="mb-4">Tenemos los mejores lugares para poder descansar tanto en solitario como con
+                                familias y/o amigos </p>
+                            <a href="#" class="text-uppercase btn-primary tm-btn">buscar</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bd-destinos-section">
+                <div class="container">
+                    <div class="bd-destinos-header">
+                        <h2>Mejores lugares para conocer</h2>
+                        <p>Destinos seleccionados con la mejor infraestructura hotelera del país.</p>
+                    </div>
+                    <div class="tm-container-outer" id="tm-section-2"></div>
+                </div>
+            </section>
+            <!-- PARTE 3: LUGARES RECOMENDADOS POR PROVINCIA -->
+            <section class="bd-recomendados-section">
+                <div class="container">
+                    <div class="bd-recomendados-header">
+                        <h2>Lugares recomendados</h2>
+                        <p>Seleccioná una provincia para explorar nuestras estadías destacadas.</p>
+                    </div>
+
+                    <div class="tm-container-outer" id="tm-section-3">
+                        <ul class="nav nav-pills tm-tabs-links">
+                            <li class="tm-tab-link-li">
+                                <a href="#1a" data-toggle="tab" class="tm-tab-link">
+                                    <img src="img/cordoba.png" alt="Córdoba" class="png_img">
+                                    <span>Córdoba</span>
+                                </a>
+                            </li>
+                            <li class="tm-tab-link-li">
+                                <a href="#2a" data-toggle="tab" class="tm-tab-link">
+                                    <img src="img/Formosa.png" alt="Formosa" class="png_img">
+                                    <span>Formosa</span>
+                                </a>
+                            </li>
+                            <li class="tm-tab-link-li">
+                                <a href="#3a" data-toggle="tab" class="tm-tab-link">
+                                    <img src="img/Tucuman.png" alt="Tucumán" class="png_img">
+                                    <span>Tucumán</span>
+                                </a>
+                            </li>
+                            <li class="tm-tab-link-li">
+                                <a href="#4a" data-toggle="tab" class="tm-tab-link active">
+                                    <img src="img/Buenos_Aires.png" alt="Buenos Aires" class="png_img">
+                                    <span>Buenos Aires</span>
+                                </a>
+                            </li>
+                            <li class="tm-tab-link-li">
+                                <a href="#5a" data-toggle="tab" class="tm-tab-link">
+                                    <img src="img/Tierra_Fuego.png" alt="Tierra del Fuego" class="png_img">
+                                    <span>Tierra del Fuego</span>
+                                </a>
+                            </li>
+                            <li class="tm-tab-link-li">
+                                <a href="#6a" data-toggle="tab" class="tm-tab-link">
+                                    <img src="img/Santa_Cruz.png" alt="Santa Cruz" class="png_img">
+                                    <span>Santa Cruz</span>
+                                </a>
+                            </li>
+                            <li class="tm-tab-link-li">
+                                <a href="#7a" data-toggle="tab" class="tm-tab-link">
+                                    <img src="img/Santiago_Estero.png" alt="Santiago del Estero" class="png_img">
+                                    <span>Santiago del Estero</span>
+                                </a>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content clearfix">
+                            <div class="tab-pane fade" id="1a">
+                                <div class="tm-recommended-place-wrap" id="Cordoba"></div>
+                                <a href="hoteles.html"
+                                    class="text-uppercase btn-primary tm-btn mx-auto tm-d-table bd-btn-especifico">Quiero
+                                    algo más específico</a>
+                            </div>
+                            <div class="tab-pane fade" id="2a">
+                                <div class="tm-recommended-place-wrap" id="Formosa"></div>
+                                <a href="hoteles.html"
+                                    class="text-uppercase btn-primary tm-btn mx-auto tm-d-table bd-btn-especifico">Quiero
+                                    algo más específico</a>
+                            </div>
+                            <div class="tab-pane fade" id="3a">
+                                <div class="tm-recommended-place-wrap" id="Tucuman"></div>
+                                <a href="hoteles.html"
+                                    class="text-uppercase btn-primary tm-btn mx-auto tm-d-table bd-btn-especifico">Quiero
+                                    algo más específico</a>
+                            </div>
+                            <div class="tab-pane fade show active" id="4a">
+                                <div class="tm-recommended-place-wrap" id="Buenos"></div>
+                                <a href="hoteles.html"
+                                    class="text-uppercase btn-primary tm-btn mx-auto tm-d-table bd-btn-especifico">Quiero
+                                    algo más específico</a>
+                            </div>
+                            <div class="tab-pane fade" id="5a">
+                                <div class="tm-recommended-place-wrap" id="Tierra"></div>
+                                <a href="hoteles.html"
+                                    class="text-uppercase btn-primary tm-btn mx-auto tm-d-table bd-btn-especifico">Quiero
+                                    algo más específico</a>
+                            </div>
+                            <div class="tab-pane fade" id="6a">
+                                <div class="tm-recommended-place-wrap" id="Santa"></div>
+                                <a href="hoteles.html"
+                                    class="text-uppercase btn-primary tm-btn mx-auto tm-d-table bd-btn-especifico">Quiero
+                                    algo más específico</a>
+                            </div>
+                            <div class="tab-pane fade" id="7a">
+                                <div class="tm-recommended-place-wrap" id="Santiago"></div>
+                                <a href="hoteles.html"
+                                    class="text-uppercase btn-primary tm-btn mx-auto tm-d-table bd-btn-especifico">Quiero
+                                    algo más específico</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
 
             <footer class="tm-container-outer">
-                <h3 class ="mb-0"> integrantes</h3>
-                <ul class ="mb-0">
+                <h3 class="mb-0"> integrantes</h3>
+                <ul class="mb-0">
                     <li>nombre1</li>
                     <li>nombre2</li>
                     <li>nombre3</li>
@@ -242,18 +265,19 @@
                 </ul>
             </footer>
         </div>
-    </div> 
+    </div>
 
 
-    <script src="js/jquery-1.11.3.min.js"></script>            
-    <script src="js/popper.min.js"></script>                        
-    <script src="js/bootstrap.min.js"></script>                 
-    <script src="js/datepicker.min.js"></script>                
-    <script src="js/jquery.singlePageNav.min.js"></script>       
-    <script src="slick/slick.min.js"></script>                  
-    <script src="js/jquery.scrollTo.min.js"></script> 
+    <script src="js/jquery-1.11.3.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/datepicker.min.js"></script>
+    <script src="js/jquery.singlePageNav.min.js"></script>
+    <script src="slick/slick.min.js"></script>
+    <script src="js/jquery.scrollTo.min.js"></script>
     <script src="scripts/index.js"></script>
     <script src="scripts/busqueda.js"></script>
 
 </body>
+
 </html>
