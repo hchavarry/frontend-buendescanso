@@ -209,6 +209,11 @@ document.addEventListener("DOMContentLoaded", async () => {
           const serviciosHab = hab.servicios_habitacion || hab.servicios || "";
           const precioNoche = Number(hab.precio_noche);
           const totalEstadia = precioNoche * noches;
+          const parametrosReserva = new URLSearchParams({
+            id_habitacion: hab.id_habitacion,
+            fecha_ingreso: ingreso,
+            fecha_salida: salida,
+          });
           const serviciosHtml = serviciosHab
             .split(/[;,]/)
             .map((s) => s.trim())
@@ -233,7 +238,7 @@ document.addEventListener("DOMContentLoaded", async () => {
               <div class="col-md-4 text-md-right borde-precio mt-3 mt-md-0 pt-3 pt-md-0">
                 <div class="habitacion-precio">$ ${formatearPesos(precioNoche)} <small class="text-muted font-weight-normal">/ noche</small></div>
                 <p class="text-muted small mb-3">Total ${noches} noche${noches > 1 ? "s" : ""}: <strong>$ ${formatearPesos(totalEstadia)}</strong></p>
-                <a href="reservas.html?id_habitacion=${hab.id_habitacion}" class="btn btn-turquesa btn-block">Reservar habitación</a>
+                <a href="reservas.html?${parametrosReserva.toString()}" class="btn btn-turquesa btn-block">Reservar habitación</a>
               </div>
             </div>
           `;

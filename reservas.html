@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/templatemo-style.css">
     <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="styles/reservas.css">
 </head>
 <body>
@@ -64,6 +65,11 @@
                         <span class="reserva-info-label">Fechas</span>
                         <p id="estadoFechas">Cargando fechas...</p>
                     </div>
+                    <div class="reserva-info-item reserva-info-precio">
+                        <span class="reserva-info-label">Total de la estadía</span>
+                        <p id="precioTotal">Consultando tarifa...</p>
+                        <small id="detallePrecio"></small>
+                    </div>
                 </div>
 
                 <form id="formReserva">
@@ -86,6 +92,31 @@
                             name="cantidad_huespedes" min="1" step="1" required
                             placeholder="Ej: 2">
                     </div>
+
+                    <fieldset class="metodos-pago">
+                        <legend>Método de pago preferido</legend>
+                        <p class="metodos-pago-ayuda">Guardaremos tu preferencia. El pago se coordina con el alojamiento; no ingreses datos de tarjeta.</p>
+                        <div class="metodos-pago-opciones">
+                            <label class="metodo-pago">
+                                <input type="radio" name="metodo_pago" value="tarjeta" required>
+                                <span class="metodo-pago-icono" aria-hidden="true"><i class="fa fa-credit-card"></i></span>
+                                <span class="metodo-pago-texto"><strong>Tarjeta</strong><small>Crédito o débito</small></span>
+                                <i class="fa fa-check-circle metodo-pago-check" aria-hidden="true"></i>
+                            </label>
+                            <label class="metodo-pago">
+                                <input type="radio" name="metodo_pago" value="transferencia">
+                                <span class="metodo-pago-icono" aria-hidden="true"><i class="fa fa-university"></i></span>
+                                <span class="metodo-pago-texto"><strong>Transferencia</strong><small>Coordiná con el alojamiento</small></span>
+                                <i class="fa fa-check-circle metodo-pago-check" aria-hidden="true"></i>
+                            </label>
+                            <label class="metodo-pago">
+                                <input type="radio" name="metodo_pago" value="alojamiento">
+                                <span class="metodo-pago-icono" aria-hidden="true"><i class="fa fa-key"></i></span>
+                                <span class="metodo-pago-texto"><strong>En el alojamiento</strong><small>Pagá al llegar</small></span>
+                                <i class="fa fa-check-circle metodo-pago-check" aria-hidden="true"></i>
+                            </label>
+                        </div>
+                    </fieldset>
 
                     <button id="btnConfirmarReserva" class="btn btn-primary btn-block" type="submit" disabled>
                         Confirmar reserva

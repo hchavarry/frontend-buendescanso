@@ -110,14 +110,7 @@ formLogin.addEventListener("submit", async (event) => {
         // Guardar token y datos básicos del usuario
         localStorage.setItem("token", resultado.token);
         localStorage.setItem("usuario", JSON.stringify(resultado.usuario));
-
-        mensaje.textContent = `¡Bienvenido, ${resultado.usuario.nombre}!`;
-        mensaje.className = "mensaje exito";
-
-        formLogin.reset();
-
-        console.log("Usuario autenticado:", resultado.usuario);
-        console.log("Token recibido:", resultado.token);
+        window.location.replace("index.html");
 
     } catch (error) {
         mensaje.textContent = error.message;
