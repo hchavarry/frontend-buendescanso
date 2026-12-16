@@ -24,3 +24,22 @@ async function enviarReserva(datos) {
 
     return resultado;
 }
+
+async function obtenerHabitacionesDisponibles(fechaIngreso, fechaSalida) {
+    const parametros = new URLSearchParams({
+        fecha_ingreso: fechaIngreso,
+        fecha_salida: fechaSalida
+    });
+    const respuesta = await fetch(`${API_URL}/habitaciones/disponibles?${parametros.toString()}`);
+    const resultado = await respuesta.json();
+
+    if (!respuesta.ok) {
+        throw new Error(resultado.error || "No se pudo consultar la tarifa de la habitación.");
+    }
+
+    if (!Array.isArray(resultado)) {
+        throw new Error("La respuesta de disponibilidad no tiene un formato válido.");
+    }
+
+    return resultado;
+}
