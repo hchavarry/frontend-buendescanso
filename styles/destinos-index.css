@@ -1,0 +1,251 @@
+.bd-destinos-section {
+    background-color: #f4f5f7;
+    padding: 56px 0 40px;
+}
+
+.bd-destinos-header {
+    margin-bottom: 28px;
+}
+
+.bd-destinos-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 4px;
+    text-transform: none;
+}
+
+.bd-destinos-header p {
+    font-size: 0.92rem;
+    color: #6b7280;
+    margin: 0;
+}
+
+#tm-section-2 {
+    max-width: 100% !important;
+    background: transparent !important;
+}
+
+#tm-section-2 .tm-slideshow {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+    width: 50% !important;
+    min-width: 0 !important;
+    float: none !important;
+    margin: 0 !important;
+    position: relative;
+    overflow: hidden !important;
+}
+
+#tm-section-2 .slick-list {
+    overflow: hidden !important;
+    height: 100% !important;
+}
+
+#tm-section-2 .slick-track {
+    display: flex !important;
+    align-items: stretch !important;
+}
+
+#tm-section-2 .slick-slide {
+    height: auto !important;
+    float: none !important;
+}
+
+#tm-section-2 .slick-slide>div {
+    height: 100%;
+}
+
+#tm-section-2 .tm-slideshow:not(.slick-initialized) img.imagen:not(:first-child) {
+    display: none;
+}
+
+#tm-section-2 .tm-slideshow img.imagen {
+    width: 100% !important;
+    height: 340px !important;
+    object-fit: cover !important;
+    display: block !important;
+}
+
+#tm-section-2 .tm-slideshow-description {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+    width: 50% !important;
+    float: none !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 32px 40px !important;
+    background: #ffffff !important;
+    color: #1f2937 !important;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+#tm-section-2 .tm-slideshow-section-reverse {
+    flex-direction: row-reverse !important;
+}
+
+#tm-section-2 .tm-slideshow {
+    width: 50% !important;
+    min-width: 0;
+    float: none !important;
+    margin: 0 !important;
+    position: relative;
+}
+
+/* Si Slick aún no cargó, oculta las fotos 2 y 3 para evitar que se apilen */
+#tm-section-2 .tm-slideshow:not(.slick-initialized) img.imagen:not(:first-child) {
+    display: none;
+}
+
+#tm-section-2 .tm-slideshow img.imagen {
+    width: 100% !important;
+    height: 330px !important;
+    object-fit: cover !important;
+    display: block;
+}
+
+#tm-section-2 .slick-dots {
+    bottom: 12px !important;
+}
+
+#tm-section-2 .slick-dots li button:before {
+    color: #ffffff !important;
+    opacity: 0.85;
+}
+
+#tm-section-2 .slick-prev {
+    left: 12px !important;
+    z-index: 5;
+}
+
+#tm-section-2 .slick-next {
+    right: 12px !important;
+    z-index: 5;
+}
+
+.bd-destino-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.bd-tag-teal {
+    background-color: #5bb5a2;
+}
+
+.bd-tag-rose {
+    background-color: #c86d98;
+}
+
+#tm-section-2 .tm-slideshow-description h2 {
+    font-size: 1.45rem !important;
+    font-weight: 700 !important;
+    color: #1f2937 !important;
+    margin-bottom: 12px !important;
+    text-transform: none !important;
+}
+
+#tm-section-2 .tm-slideshow-description p {
+    font-size: 0.9rem !important;
+    line-height: 1.6 !important;
+    color: #6b7280 !important;
+    margin-bottom: 22px !important;
+}
+
+#tm-section-2 .tm-bg-primary .tm-btn-white {
+    background-color: #5bb5a2 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 10px 20px !important;
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.03em;
+    transition: background-color 0.2s ease;
+}
+
+#tm-section-2 .tm-bg-primary .tm-btn-white:hover {
+    background-color: #499e8c !important;
+}
+
+#tm-section-2 .tm-bg-highlight .tm-btn-white {
+    background-color: #c86d98 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 10px 20px !important;
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.03em;
+    transition: background-color 0.2s ease;
+}
+
+#tm-section-2 .tm-bg-highlight .tm-btn-white:hover {
+    background-color: #b35983 !important;
+}
+
+@media (max-width: 991px) {
+
+    #tm-section-2 .tm-slideshow-section,
+    #tm-section-2 .tm-slideshow-section-reverse {
+        flex-direction: column !important;
+    }
+
+    #tm-section-2 .tm-slideshow,
+    #tm-section-2 .tm-slideshow-description {
+        width: 100% !important;
+    }
+
+    #tm-section-2 .tm-slideshow img.imagen {
+        height: 240px !important;
+    }
+}
+
+/* Fix flechas de Slick en carruseles normales e invertidos */
+#tm-section-2 .tm-slideshow .slick-prev,
+#tm-section-2 .tm-slideshow-highlight .slick-prev {
+    left: 14px !important;
+    right: auto !important;
+}
+
+#tm-section-2 .tm-slideshow .slick-next,
+#tm-section-2 .tm-slideshow-highlight .slick-next {
+    right: 14px !important;
+    left: auto !important;
+}
+
+#tm-section-2 .slick-prev,
+#tm-section-2 .slick-next {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 50% !important;
+    background: rgba(17, 24, 39, 0.48) !important;
+    backdrop-filter: blur(4px);
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    z-index: 10 !important;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#tm-section-2 .slick-prev:hover,
+#tm-section-2 .slick-next:hover {
+    background: rgba(17, 24, 39, 0.78) !important;
+    transform: translateY(-50%) scale(1.06);
+}
+
+#tm-section-2 .slick-prev:before,
+#tm-section-2 .slick-next:before {
+    font-size: 16px !important;
+    opacity: 1 !important;
+    line-height: 1 !important;
+}
