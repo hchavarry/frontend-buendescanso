@@ -316,6 +316,17 @@ async function buscarYMostrar(filtro) {
           normalizarTexto(h.provincia).includes(d)
         );
       }
+      if (filtro.servicios && filtro.servicios.length) {
+        hoteles = hoteles.filter((h) => {
+          const txt = normalizarTexto((h.servicios || "") + " " + (h.descripcion || ""));
+          return filtro.servicios.every((s) => {
+            let sv = normalizarTexto(s);
+            if (sv === "vistas") sv = "vista";
+            if (sv === "wi-fi") sv = "wifi";
+            return txt.includes(sv);
+          });
+        });
+      }
       const grupos = hoteles.map(h => ({
         id_hotel: h.id_hotel,
         nombre: h.nombre,
@@ -373,6 +384,17 @@ async function buscarYMostrar(filtro) {
             normalizarTexto(h.ciudad).includes(d) ||
             normalizarTexto(h.provincia).includes(d)
           );
+        }
+        if (filtro.servicios && filtro.servicios.length) {
+          hoteles = hoteles.filter((h) => {
+            const txt = normalizarTexto((h.servicios || "") + " " + (h.descripcion || ""));
+            return filtro.servicios.every((s) => {
+              let sv = normalizarTexto(s);
+              if (sv === "vistas") sv = "vista";
+              if (sv === "wi-fi") sv = "wifi";
+              return txt.includes(sv);
+            });
+          });
         }
         const grupos = hoteles.map(h => ({
           id_hotel: h.id_hotel, nombre: h.nombre, ciudad: h.ciudad, provincia: h.provincia,
