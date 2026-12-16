@@ -7,11 +7,16 @@ const API_URL = "http://localhost:3000/api";
 
 //llamada al backend para enviar la reserva
 async function enviarReserva(datos) {
+    const token = localStorage.getItem("token");
+    if (!token) {
+        throw new Error("Iniciá sesión para poder realizar una reserva.");
+    }
 
     const respuesta = await fetch(`${API_URL}/reservas`, {
         method: "POST",
         headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`
         },
         body: JSON.stringify(datos)
     });

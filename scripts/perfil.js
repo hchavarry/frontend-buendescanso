@@ -61,11 +61,6 @@ async function cancelarReserva(idReserva, idUsuario, boton, estadoAccion) {
     }
 
     const token = localStorage.getItem("token");
-    console.log({
-  existe: Boolean(token),
-  yaTieneBearer: token?.startsWith("Bearer "),
-  longitud: token?.length
-});
     if (!token) {
         estadoAccion.textContent = "Iniciá sesión nuevamente para cancelar la reserva.";
         estadoAccion.classList.add("error");
@@ -176,8 +171,14 @@ async function cargarReservas(usuario) {
         throw new Error("no se encontró el id de la cuenta para consultar las reservas.");
     }
 
+    const token = localStorage.getItem("token");
+    if (!token) {
+        throw new Error("Iniciá sesión nuevamente para consultar tus reservas.");
+    }
+
     const respuesta = await fetch(
-        `${API_URL}/reservas?id_usuario=${idUsuario}`
+        `${API_URL}/reservas?id_usuario=${idUsuario}`,
+        { headers: { Authorization: `Bearer ${token}` } }
     );
     const resultado = await respuesta.json();
 
