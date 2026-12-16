@@ -83,11 +83,27 @@
                                 <button type="submit" class="btn btn-primary tm-btn btn-block text-uppercase">Buscar</button>
                             </div>
                             <div class="col-12 mt-2">
-                                <label class="d-block mb-1">Servicios</label>
-                                <label class="mr-3"><input type="checkbox" name="servicios" value="pileta"> Pileta</label>
-                                <label class="mr-3"><input type="checkbox" name="servicios" value="wifi"> Wi-Fi</label>
-                                <label class="mr-3"><input type="checkbox" name="servicios" value="desayuno"> Desayuno</label>
-                                <label class="mr-3"><input type="checkbox" name="servicios" value="vistas"> Vistas</label>
+                                <fieldset class="servicios-group">
+                                    <legend>Servicios</legend>
+                                    <div class="servicios-list">
+                                        <label>
+                                            <input type="checkbox" class="servicios" name="servicios" value="pileta">
+                                            Pileta
+                                        </label>
+                                        <label>
+                                            <input type="checkbox" class="servicios" name="servicios" value="wifi">
+                                            Wi-Fi
+                                        </label>
+                                        <label>
+                                            <input type="checkbox" class="servicios" name="servicios" value="desayuno">
+                                            Desayuno
+                                        </label>
+                                        <label>
+                                            <input type="checkbox" class="servicios" name="servicios" value="vistas">
+                                            Vistas
+                                        </label>
+                                    </div>
+                                </fieldset>
                             </div>
                         </form>
                         <p id="filtro-error" class="text-danger mt-2" style="display:none;"></p>
