@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <title>Detalle del Hotel - El Buen Descanso</title>
 
-    <!-- mantengo los mismos estilos del template para que no cambie la estetica -->
+    <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/templatemo-style.css">
     <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/hotel.css">
 </head>
 
 <body>
@@ -20,26 +21,21 @@
             <div class="container">
                 <div class="row">
                     <nav class="navbar navbar-expand-lg narbar-light">
-                        <!-- el logo vuelve directo al inicio -->
                         <a class="navbar-brand mr-auto" href="index.html">
-                            <img src="img/logo.png" id="logo" alt="Logo">
+                            <img src="img/logo_buen_descanso.png" id="logo" alt="Logo">
                             El Buen descanso
                         </a>
-                        <button type="button" id="nav-toggle" class="navbar-toggler collapsed" data-toggle="collapse" data-target="#mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <button type="button" id="nav-toggle" class="navbar-toggler collapsed" data-toggle="collapse"
+                            data-target="#mainNav" aria-expanded="false" aria-label="Toggle navigation">
                             <span class="navbar-toggler-icon"></span>
                         </button>
                         <div id="mainNav" class="collapse navbar-collapse tm-bg-white">
                             <ul class="navbar-nav ml-auto">
-                                <!-- apunto los links al index para que se pueda volver desde aca -->
-                                <li class="nav-item">
-                                    <a class="nav-link" href="index.html">hogar</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link" href="index.html#tm-section-2">mejores lugares</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link" href="index.html#tm-section-3">lugares recomendados</a>
-                                </li>
+                                <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                                <li class="nav-item"><a class="nav-link active" href="hoteles.html">Hoteles</a></li>
+                                <li class="nav-item"><a class="nav-link" href="reservas.html">Mis Reservas</a></li>
+                                <li class="nav-item"><a class="nav-link" href="usuario.html" data-auth-link><i
+                                            class="fa fa-user-circle-o mr-1"></i>Perfil / Iniciar Sesión</a></li>
                             </ul>
                         </div>
                     </nav>
@@ -48,61 +44,102 @@
         </div>
 
         <div class="tm-page-wrap mx-auto">
-            <section class="p-5 tm-container-outer tm-bg-gray">
+            <section class="p-4 p-md-5 tm-container-outer tm-bg-gray">
                 <div class="container">
 
-                    <!-- boton rapido para volver atras -->
-                    <div class="mb-4">
-                        <a href="index.html" class="btn btn-outline-secondary btn-sm">&larr; Volver a hoteles</a>
+                    <div class="mb-3">
+                        <a id="btn-volver-hoteles" href="hoteles.html" class="small font-weight-bold link-volver">
+                            &larr; Volver a hoteles disponibles
+                        </a>
                     </div>
 
-                    <!-- cartel que se muestra mientras carga el fetch o si hay algun error -->
                     <div id="estado-carga" class="alert alert-info text-center">
                         Cargando información del hotel...
                     </div>
 
-                    <!-- ficha principal del hotel (arranca oculta hasta que responde el backend) -->
-                    <div id="detalle-hotel" style="display: none;">
-                        <div class="row mb-4 align-items-center">
-                            <div class="col-md-8">
-                                <h1 id="hotel-nombre" class="text-uppercase mb-1"></h1>
-                                <div id="hotel-estrellas" class="text-warning h4 mb-2"></div>
-                                <p id="hotel-ubicacion" class="text-muted mb-0"></p>
+                    <div id="detalle-hotel" class="d-none">
+                        <div class="card-detalle">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <div class="d-flex flex-wrap align-items-center mb-1">
+                                        <h1 id="hotel-nombre" class="text-uppercase mb-0 mr-2 hotel-titulo-detalle">
+                                        </h1>
+                                        <span id="hotel-estrellas" class="text-warning h5 mb-0"></span>
+                                    </div>
+                                    <p class="text-muted mb-0 small">
+                                        <i class="fa fa-map-marker mr-1 icono-turquesa"></i>
+                                        <span id="hotel-ubicacion"></span>
+                                    </p>
+                                </div>
+                                <div class="col-md-4 text-md-right mt-3 mt-md-0 d-none" id="bloque-tarifa-desde">
+                                    <small class="text-muted d-block">Tarifa desde</small>
+                                    <span id="hotel-precio-desde" class="habitacion-precio"></span>
+                                    <small class="text-muted"> / noche</small>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- foto principal del hotel -->
-                        <div class="row mb-4">
-                            <div class="col-12">
-                                <img id="hotel-foto" src="" alt="" class="img-fluid rounded w-100" style="max-height: 450px; object-fit: cover;">
-                            </div>
-                        </div>
-
-                        <!-- descripcion y servicios -->
-                        <div class="row mb-4">
-                            <div class="col-md-8 mb-3">
-                                <h3>Sobre el hotel</h3>
-                                <p id="hotel-descripcion" class="tm-text-gray"></p>
-                            </div>
-                            <div class="col-md-4 mb-3">
-                                <h3>Servicios</h3>
-                                <ul id="hotel-servicios" class="list-inline"></ul>
-                            </div>
-                        </div>
-
-                        <!-- galeria de fotos extra si vienen cargadas en la base -->
-                        <div class="mb-5">
-                            <h3>Galería</h3>
+                        <div class="card-detalle">
+                            <img id="hotel-foto" src="" alt=""
+                                class="img-fluid rounded w-100 mb-3 hotel-foto-principal">
                             <div id="hotel-galeria" class="row"></div>
                         </div>
 
-                        <hr class="my-5">
+                        <div class="row mb-4">
+                            <div class="col-md-8">
+                                <div class="card-detalle h-100 mb-0">
+                                    <h5 class="font-weight-bold mb-3">Sobre el hotel</h5>
+                                    <p id="hotel-descripcion" class="tm-text-gray mb-0 hotel-descripcion-texto"></p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mt-3 mt-md-0">
+                                <div class="card-detalle h-100 mb-0">
+                                    <h5 class="font-weight-bold mb-3">Servicios incluidos</h5>
+                                    <ul id="hotel-servicios" class="list-inline mb-0"></ul>
+                                </div>
+                            </div>
+                        </div>
 
-                        <!-- espacio reservado para que el de habitaciones inyecte las cards y el boton de reservar -->
-                        <section id="seccion-habitaciones">
-                            <h2 class="text-uppercase mb-4">Habitaciones disponibles</h2>
+                        <section id="seccion-habitaciones" class="mt-4">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+                                <h4 class="font-weight-bold mb-0">Habitaciones Disponibles</h4>
+                                <span id="resumen-noches" class="text-muted small"></span>
+                            </div>
+
+                            <div class="card-detalle py-3">
+                                <form id="form-fechas-hotel" class="row align-items-end">
+                                    <div class="col-md-3 mb-2 mb-md-0">
+                                        <label for="hab-ingreso"
+                                            class="small font-weight-bold text-muted mb-1">Check-in</label>
+                                        <input type="date" class="form-control" id="hab-ingreso" required>
+                                    </div>
+                                    <div class="col-md-3 mb-2 mb-md-0">
+                                        <label for="hab-salida"
+                                            class="small font-weight-bold text-muted mb-1">Check-out</label>
+                                        <input type="date" class="form-control" id="hab-salida" required>
+                                    </div>
+                                    <div class="col-md-3 mb-2 mb-md-0">
+                                        <label for="hab-camas"
+                                            class="small font-weight-bold text-muted mb-1">Camas</label>
+                                        <select class="form-control" id="hab-camas">
+                                            <option value="">Cualquier cantidad</option>
+                                            <option value="1">1 cama</option>
+                                            <option value="2">2 camas</option>
+                                            <option value="3">3 camas</option>
+                                            <option value="4">4 camas</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button type="submit" class="btn btn-turquesa btn-block">
+                                            <i class="fa fa-refresh mr-1"></i> Actualizar fechas
+                                        </button>
+                                    </div>
+                                </form>
+                                <p id="hab-error" class="text-danger small mt-2 mb-0 d-none"></p>
+                            </div>
+
                             <div id="contenedor-habitaciones">
-                                <p class="text-muted">Próximamente disponible.</p>
+                                <div class="alert alert-info">Buscando habitaciones disponibles...</div>
                             </div>
                         </section>
                     </div>
@@ -110,25 +147,47 @@
                 </div>
             </section>
 
-            <!-- dejo el mismo footer que armaron en index.html -->
-            <footer class="tm-container-outer">
-                <h3 class="mb-0">integrantes</h3>
-                <ul class="mb-0">
-                    <li>nombre1</li>
-                    <li>nombre2</li>
-                    <li>nombre3</li>
-                    <li>nombre4</li>
-                    <li><a href="index.html">inicio</a></li>
-                </ul>
+            <footer class="tm-container-outer footer-sitio text-left">
+                <div class="footer-contenido">
+                    <div class="row align-items-start">
+                        <div class="col-md-7 mb-3 mb-md-0">
+                            <h6 class="footer-titulo">El Buen Descanso</h6>
+                            <p class="footer-texto">
+                                Plataforma web para buscar, comparar y reservar alojamiento en hoteles de toda la
+                                Argentina de manera rápida y sencilla.
+                            </p>
+                            <p class="footer-texto mb-0">
+                                <strong>Introducción al Desarrollo de Software (TB022)</strong> &middot; FIUBA &middot;
+                                2026
+                            </p>
+                        </div>
+
+                        <div class="col-md-4 offset-md-1">
+                            <h6 class="footer-titulo">Integrantes</h6>
+                            <ul class="footer-lista">
+                                <li>Nombre 1</li>
+                                <li>Nombre 2</li>
+                                <li>Nombre 3</li>
+                                <li>Nombre 4</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center">
+                        <span>&copy; 2026 El Buen Descanso. Todos los derechos reservados.</span>
+                        <span>Trabajo Práctico Final</span>
+                    </div>
+                </div>
             </footer>
         </div>
     </div>
 
-    <!-- dejo jquery, popper y bootstrap para que ande el menu hamburguesa en celular -->
     <script src="js/jquery-1.11.3.min.js"></script>
     <script src="js/popper.min.js"></script>
     <script src="js/bootstrap.min.js"></script>
     <!-- cargo mi script en vez de scripts.js para que no busque el buscador del inicio -->
+    <script src="scripts/nav.js"></script>
     <script src="scripts/hotel.js"></script>
 </body>
+
 </html>
