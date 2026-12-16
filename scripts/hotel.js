@@ -57,11 +57,19 @@ document.addEventListener("DOMContentLoaded", async () => {
   const ingresoPrevio = params.get("fecha_ingreso") || busquedaGuardada.fecha_ingreso;
   const salidaPrevio = params.get("fecha_salida") || busquedaGuardada.fecha_salida;
   const camasPrevio = params.get("camas") || busquedaGuardada.camas;
+  let serviciosPrevios = [];
+  const serviciosParam = params.get("servicios");
+  if (serviciosParam) {
+    serviciosPrevios = serviciosParam.split(",").map((s) => s.trim()).filter(Boolean);
+  } else if (busquedaGuardada.servicios && Array.isArray(busquedaGuardada.servicios)) {
+    serviciosPrevios = busquedaGuardada.servicios;
+  }
 
   if (destinoPrevio) paramsVolver.set("destino", destinoPrevio);
   if (ingresoPrevio) paramsVolver.set("fecha_ingreso", ingresoPrevio);
   if (salidaPrevio) paramsVolver.set("fecha_salida", salidaPrevio);
   if (camasPrevio) paramsVolver.set("camas", camasPrevio);
+  if (serviciosPrevios.length) paramsVolver.set("servicios", serviciosPrevios.join(","));
 
   if (paramsVolver.toString()) {
     document.getElementById("btn-volver-hoteles").href = `hoteles.html?${paramsVolver.toString()}`;
@@ -150,11 +158,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     inputIngreso.value = ingresoPrevio || fechaISO(1);
     inputSalida.value = salidaPrevio || fechaISO(2);
     selectCamas.value = camasPrevio || "";
+    document.querySelectorAll('#form-fechas-hotel input[name="servicios"]').forEach((c) => {
+      c.checked = serviciosPrevios.includes(c.value);
+    });
 
     async function cargarHabitaciones() {
       const ingreso = inputIngreso.value;
       const salida = inputSalida.value;
       const camas = selectCamas.value;
+      const servicios = Array.from(document.querySelectorAll('#form-fechas-hotel input[name="servicios"]:checked')).map((c) => c.value);
 
       if (!ingreso || !salida || salida <= ingreso) {
         habError.textContent = "La fecha de check-out debe ser posterior al check-in.";
@@ -170,6 +182,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       try {
         const query = new URLSearchParams({ fecha_ingreso: ingreso, fecha_salida: salida });
         if (camas) query.set("camas", camas);
+        if (servicios.length) query.set("servicios", servicios.join(","));
 
         const respHab = await fetch(`${API_URL}/habitaciones/disponibles?${query.toString()}`);
         if (!respHab.ok) throw new Error("Error al consultar disponibilidad.");
@@ -196,6 +209,11 @@ document.addEventListener("DOMContentLoaded", async () => {
           const serviciosHab = hab.servicios_habitacion || hab.servicios || "";
           const precioNoche = Number(hab.precio_noche);
           const totalEstadia = precioNoche * noches;
+          const parametrosReserva = new URLSearchParams({
+            id_habitacion: hab.id_habitacion,
+            fecha_ingreso: ingreso,
+            fecha_salida: salida,
+          });
           const serviciosHtml = serviciosHab
             .split(/[;,]/)
             .map((s) => s.trim())
@@ -220,7 +238,7 @@ document.addEventListener("DOMContentLoaded", async () => {
               <div class="col-md-4 text-md-right borde-precio mt-3 mt-md-0 pt-3 pt-md-0">
                 <div class="habitacion-precio">$ ${formatearPesos(precioNoche)} <small class="text-muted font-weight-normal">/ noche</small></div>
                 <p class="text-muted small mb-3">Total ${noches} noche${noches > 1 ? "s" : ""}: <strong>$ ${formatearPesos(totalEstadia)}</strong></p>
-                <a href="reservas.html?id_habitacion=${hab.id_habitacion}" class="btn btn-turquesa btn-block">Reservar habitación</a>
+                <a href="reservas.html?${parametrosReserva.toString()}" class="btn btn-turquesa btn-block">Reservar habitación</a>
               </div>
             </div>
           `;
@@ -234,6 +252,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     document.getElementById("form-fechas-hotel").addEventListener("submit", (e) => {
       e.preventDefault();
+      const servicios = Array.from(document.querySelectorAll('#form-fechas-hotel input[name="servicios"]:checked')).map((c) => c.value);
       sessionStorage.setItem(
         "buendescanso_busqueda",
         JSON.stringify({
@@ -241,6 +260,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           fecha_ingreso: inputIngreso.value,
           fecha_salida: inputSalida.value,
           camas: selectCamas.value,
+          servicios,
         })
       );
       cargarHabitaciones();

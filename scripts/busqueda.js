@@ -169,13 +169,19 @@
     const form = document.querySelector(".tm-search-form");
     if (!form) return;
 
-    // precargar destino/camas si había una búsqueda guardada
+    // precargar destino/camas/servicios si había una búsqueda guardada
     const guardado = leerFiltroGuardado();
     if (guardado) {
       const destino = document.getElementById("inputCity");
       const camas = document.getElementById("inputRoom");
       if (destino && guardado.destino) destino.value = guardado.destino;
       if (camas && guardado.camas) camas.value = guardado.camas;
+      if (guardado.servicios && guardado.servicios.length) {
+        const checks = document.querySelectorAll('input[name="servicios"]');
+        checks.forEach((c) => {
+          if (guardado.servicios.includes(c.value)) c.checked = true;
+        });
+      }
     }
 
     form.addEventListener("submit", function (e) {
@@ -187,6 +193,7 @@
       const camas = (camasRaw && camasRaw !== "0") ? camasRaw : "";
       const fecha_ingreso = document.getElementById("inputCheckIn")?.value || "";
       const fecha_salida = document.getElementById("inputCheckOut")?.value || "";
+      const servicios = Array.from(document.querySelectorAll('input[name="servicios"]:checked')).map((c) => c.value);
 
       if (!fecha_ingreso || !fecha_salida) {
         mostrarError("Elegí la fecha de ingreso y la fecha de salida.");
@@ -197,7 +204,7 @@
         return;
       }
 
-      const filtro = { destino, fecha_ingreso, fecha_salida, camas };
+      const filtro = { destino, fecha_ingreso, fecha_salida, camas, servicios };
       guardarFiltro(filtro);
 
       const params = new URLSearchParams();
@@ -205,6 +212,7 @@
       params.set("fecha_ingreso", fecha_ingreso);
       params.set("fecha_salida", fecha_salida);
       if (camas) params.set("camas", camas);
+      if (servicios.length) params.set("servicios", servicios.join(","));
 
       window.location.href = `hoteles.html?${params.toString()}`;
     });

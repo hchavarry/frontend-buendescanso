@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,8 +8,10 @@
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/templatemo-style.css">
     <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="styles/reservas.css">
 </head>
+
 <body>
     <div class="tm-main-content" id="top">
         <div class="tm-top-bar-bg"></div>
@@ -16,13 +19,16 @@
             <div class="container">
                 <div class="row">
                     <nav class="navbar navbar-expand-lg narbar-light" aria-label="Navegación principal">
-                        <a class="navbar-brand mr-auto" href="index.html">
-                            <img src="img/logo_buen_descanso.png" id="logo" alt="">
-                            El Buen descanso
+                        <a class="navbar-brand mr-auto brand-logo" href="index.html">
+                            <img src="img/isotipo.png" alt="El Buen Descanso" class="brand-logo__img">
+                            <span class="brand-logo__text">
+                                <span class="brand-logo__title">El Buen Descanso</span>
+                                <span class="brand-logo__subtitle">Alojamientos en toda la Argentina</span>
+                            </span>
                         </a>
-                        <button type="button" id="nav-toggle" class="navbar-toggler collapsed"
-                            data-toggle="collapse" data-target="#mainNav" aria-expanded="false"
-                            aria-controls="mainNav" aria-label="Abrir menú de navegación">
+                        <button type="button" id="nav-toggle" class="navbar-toggler collapsed" data-toggle="collapse"
+                            data-target="#mainNav" aria-expanded="false" aria-controls="mainNav"
+                            aria-label="Abrir menú de navegación">
                             <span class="navbar-toggler-icon"></span>
                         </button>
                         <div id="mainNav" class="collapse navbar-collapse tm-bg-white">
@@ -34,7 +40,7 @@
                                     <a class="nav-link" href="index.html#tm-section-3">Lugares recomendados</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link" href="usuario.html" data-auth-link>Registrarse / Iniciar sesión</a>
+                                    <a class="nav-link" href="usuario.html" data-auth-link><i class="fa fa-user-circle-o mr-1"></i>Registrarse / Iniciar sesión</a>
                                 </li>
                             </ul>
                         </div>
@@ -64,28 +70,55 @@
                         <span class="reserva-info-label">Fechas</span>
                         <p id="estadoFechas">Cargando fechas...</p>
                     </div>
+                    <div class="reserva-info-item reserva-info-precio">
+                        <span class="reserva-info-label">Total de la estadía</span>
+                        <p id="precioTotal">Consultando tarifa...</p>
+                        <small id="detallePrecio"></small>
+                    </div>
                 </div>
 
                 <form id="formReserva">
                     <div class="form-row">
                         <div class="form-group col-md-6">
                             <label for="fechaIngreso">Fecha de ingreso</label>
-                            <input class="form-control" type="date" id="fechaIngreso"
-                                name="fecha_ingreso" required>
+                            <input class="form-control" type="date" id="fechaIngreso" name="fecha_ingreso" required>
                         </div>
                         <div class="form-group col-md-6">
                             <label for="fechaSalida">Fecha de salida</label>
-                            <input class="form-control" type="date" id="fechaSalida"
-                                name="fecha_salida" required>
+                            <input class="form-control" type="date" id="fechaSalida" name="fecha_salida" required>
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label for="cantidadHuespedes">Cantidad de huéspedes</label>
-                        <input class="form-control" type="number" id="cantidadHuespedes"
-                            name="cantidad_huespedes" min="1" step="1" required
-                            placeholder="Ej: 2">
+                        <input class="form-control" type="number" id="cantidadHuespedes" name="cantidad_huespedes"
+                            min="1" step="1" required placeholder="Ej: 2">
                     </div>
+
+                    <fieldset class="metodos-pago">
+                        <legend>Método de pago preferido</legend>
+                        <p class="metodos-pago-ayuda">Guardaremos tu preferencia. El pago se coordina con el alojamiento; no ingreses datos de tarjeta.</p>
+                        <div class="metodos-pago-opciones">
+                            <label class="metodo-pago">
+                                <input type="radio" name="metodo_pago" value="tarjeta" required>
+                                <span class="metodo-pago-icono" aria-hidden="true"><i class="fa fa-credit-card"></i></span>
+                                <span class="metodo-pago-texto"><strong>Tarjeta</strong><small>Crédito o débito</small></span>
+                                <i class="fa fa-check-circle metodo-pago-check" aria-hidden="true"></i>
+                            </label>
+                            <label class="metodo-pago">
+                                <input type="radio" name="metodo_pago" value="transferencia">
+                                <span class="metodo-pago-icono" aria-hidden="true"><i class="fa fa-university"></i></span>
+                                <span class="metodo-pago-texto"><strong>Transferencia</strong><small>Coordiná con el alojamiento</small></span>
+                                <i class="fa fa-check-circle metodo-pago-check" aria-hidden="true"></i>
+                            </label>
+                            <label class="metodo-pago">
+                                <input type="radio" name="metodo_pago" value="alojamiento">
+                                <span class="metodo-pago-icono" aria-hidden="true"><i class="fa fa-key"></i></span>
+                                <span class="metodo-pago-texto"><strong>En el alojamiento</strong><small>Pagá al llegar</small></span>
+                                <i class="fa fa-check-circle metodo-pago-check" aria-hidden="true"></i>
+                            </label>
+                        </div>
+                    </fieldset>
 
                     <button id="btnConfirmarReserva" class="btn btn-primary btn-block" type="submit" disabled>
                         Confirmar reserva
@@ -104,4 +137,5 @@
     <script src="scripts/nav.js"></script>
     <script src="scripts/reservas.js"></script>
 </body>
+
 </html>

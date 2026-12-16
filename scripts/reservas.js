@@ -3,6 +3,8 @@ const mensaje = document.getElementById("mensaje");
 const habitacionSeleccionada = document.getElementById("habitacionSeleccionada");
 const usuarioActual = document.getElementById("usuarioActual");
 const estadoFechas = document.getElementById("estadoFechas");
+const precioTotal = document.getElementById("precioTotal");
+const detallePrecio = document.getElementById("detallePrecio");
 const botonConfirmar = document.getElementById("btnConfirmarReserva");
 const fechaIngreso = document.getElementById("fechaIngreso");
 const fechaSalida = document.getElementById("fechaSalida");
@@ -12,19 +14,36 @@ const idHabitacion = Number(parametros.get("id_habitacion"));
 const STORAGE_KEY = "buendescanso_busqueda";
 
 let idUsuario;
-let fechasDisponibles = true;
+let fechasDisponibles = false;
+let habitacionVerificada = false;
+let reservaCreada = false;
+let consultaTarifa = 0;
+let errorUsuario = "";
 
-function mostrarError(texto) {
+function mostrarMensaje(texto, tipo = "") {
     mensaje.textContent = texto;
-    mensaje.classList.add("error");
-    botonConfirmar.disabled = true;
+    mensaje.classList.remove("error", "exito");
+
+    if (tipo) mensaje.classList.add(tipo);
+}
+
+function actualizarBoton() {
+    botonConfirmar.disabled = !(
+        idUsuario
+        && Number.isInteger(idHabitacion)
+        && idHabitacion > 0
+        && fechasDisponibles
+        && habitacionVerificada
+        && !reservaCreada
+    );
 }
 
 function cargarUsuario() {
     const usuarioGuardado = localStorage.getItem("usuario");
 
     if (!usuarioGuardado) {
-        mostrarError("Iniciá sesión para poder realizar una reserva.");
+        errorUsuario = "Iniciá sesión para poder realizar una reserva.";
+        mostrarMensaje(errorUsuario, "error");
         usuarioActual.textContent = "No hay una cuenta iniciada.";
         return;
     }
@@ -39,19 +58,20 @@ function cargarUsuario() {
 
         usuarioActual.textContent = `Cuenta: ${usuario.nombre || "Usuario"} ${usuario.apellido || ""}`.trim();
     } catch (error) {
-        mostrarError(error.message);
+        errorUsuario = error.message;
+        mostrarMensaje(errorUsuario, "error");
         usuarioActual.textContent = "No se pudieron leer los datos de la cuenta.";
     }
 }
 
 function cargarHabitacion() {
     if (!Number.isInteger(idHabitacion) || idHabitacion <= 0) {
-        mostrarError("Falta seleccionar una habitación válida.");
+        mostrarMensaje("Falta seleccionar una habitación válida.", "error");
         habitacionSeleccionada.textContent = "No se recibió una habitación.";
         return;
     }
 
-    habitacionSeleccionada.textContent = `Habitación seleccionada: #${idHabitacion}`;
+    habitacionSeleccionada.textContent = `Habitación #${idHabitacion}`;
 }
 
 function leerFiltroBusqueda() {
@@ -63,9 +83,7 @@ function leerFiltroBusqueda() {
 }
 
 function fechaValida(valor) {
-    if (!valor || !/^\d{4}-\d{2}-\d{2}$/.test(valor)) {
-        return false;
-    }
+    if (!valor || !/^\d{4}-\d{2}-\d{2}$/.test(valor)) return false;
 
     const fecha = new Date(`${valor}T00:00:00`);
     const [anio, mes, dia] = valor.split("-").map(Number);
@@ -78,39 +96,116 @@ function fechaValida(valor) {
 
 function cargarFechas() {
     const filtroBusqueda = leerFiltroBusqueda();
-    const ingresoDesdeUrl = parametros.get("fecha_ingreso");
-    const salidaDesdeUrl = parametros.get("fecha_salida");
-    const ingreso = ingresoDesdeUrl || filtroBusqueda.fecha_ingreso || "";
-    const salida = salidaDesdeUrl || filtroBusqueda.fecha_salida || "";
+    const ingreso = parametros.get("fecha_ingreso") || filtroBusqueda.fecha_ingreso || "";
+    const salida = parametros.get("fecha_salida") || filtroBusqueda.fecha_salida || "";
 
-    if (!ingreso && !salida) {
-        estadoFechas.textContent = "Indicá la fecha de ingreso y la fecha de salida.";
+    if (fechaValida(ingreso)) fechaIngreso.value = ingreso;
+    if (fechaValida(salida)) fechaSalida.value = salida;
+
+    if (fechaValida(ingreso) && fechaValida(salida) && salida > ingreso) {
+        fechaIngreso.readOnly = true;
+        fechaSalida.readOnly = true;
+        estadoFechas.textContent = "Fechas cargadas desde la búsqueda.";
+        return;
+    }
+
+    estadoFechas.textContent = "Elegí una fecha de ingreso y otra de salida.";
+}
+
+function calcularNoches(ingreso, salida) {
+    const [anioIngreso, mesIngreso, diaIngreso] = ingreso.split("-").map(Number);
+    const [anioSalida, mesSalida, diaSalida] = salida.split("-").map(Number);
+    const inicio = Date.UTC(anioIngreso, mesIngreso - 1, diaIngreso);
+    const fin = Date.UTC(anioSalida, mesSalida - 1, diaSalida);
+
+    return Math.round((fin - inicio) / (24 * 60 * 60 * 1000));
+}
+
+function formatearPesos(valor) {
+    return Number(valor).toLocaleString("es-AR", { maximumFractionDigits: 0 });
+}
+
+function formatearFecha(valor) {
+    const [anio, mes, dia] = valor.split("-");
+    return `${dia}/${mes}/${anio}`;
+}
+
+async function actualizarTarifa() {
+    const consultaActual = ++consultaTarifa;
+    const ingreso = fechaIngreso.value;
+    const salida = fechaSalida.value;
+
+    habitacionVerificada = false;
+    actualizarBoton();
+
+    if (!Number.isInteger(idHabitacion) || idHabitacion <= 0) {
+        precioTotal.textContent = "—";
+        detallePrecio.textContent = "Seleccioná una habitación para consultar el total.";
         return;
     }
 
     if (!fechaValida(ingreso) || !fechaValida(salida) || salida <= ingreso) {
         fechasDisponibles = false;
-        mostrarError("Las fechas guardadas no son válidas.");
-        estadoFechas.textContent = "Revisá las fechas de ingreso y salida.";
+        precioTotal.textContent = "—";
+        detallePrecio.textContent = "Completá fechas válidas para consultar el total.";
+        estadoFechas.textContent = "Elegí una fecha de ingreso y otra de salida.";
+        actualizarBoton();
         return;
     }
 
-    fechaIngreso.value = ingreso;
-    fechaIngreso.defaultValue = ingreso;
-    fechaSalida.value = salida;
-    fechaSalida.defaultValue = salida;
-    fechaIngreso.readOnly = true;
-    fechaSalida.readOnly = true;
-    estadoFechas.textContent = "Fechas cargadas desde la búsqueda.";
+    fechasDisponibles = true;
+    const noches = calcularNoches(ingreso, salida);
+    precioTotal.textContent = "Verificando tarifa...";
+    detallePrecio.textContent = "";
+    estadoFechas.textContent = `${formatearFecha(ingreso)} al ${formatearFecha(salida)} · ${noches} ${noches === 1 ? "noche" : "noches"}`;
+
+    try {
+        const habitaciones = await obtenerHabitacionesDisponibles(ingreso, salida);
+        if (consultaActual !== consultaTarifa) return;
+
+        const habitacion = habitaciones.find((item) => String(item.id_habitacion) === String(idHabitacion));
+        if (!habitacion) {
+            throw new Error("La habitación ya no está disponible para esas fechas.");
+        }
+
+        const precioNoche = Number(habitacion.precio_noche);
+        if (!Number.isFinite(precioNoche) || precioNoche < 0) {
+            throw new Error("No se pudo obtener una tarifa válida para esta habitación.");
+        }
+
+        precioTotal.textContent = `$ ${formatearPesos(precioNoche * noches)}`;
+        detallePrecio.textContent = `$ ${formatearPesos(precioNoche)} por noche × ${noches} ${noches === 1 ? "noche" : "noches"}`;
+        habitacionSeleccionada.textContent = habitacion.numero
+            ? `Habitación ${habitacion.numero} · #${idHabitacion}`
+            : `Habitación #${idHabitacion}`;
+        habitacionVerificada = true;
+        mostrarMensaje(errorUsuario, errorUsuario ? "error" : "");
+    } catch (error) {
+        if (consultaActual !== consultaTarifa) return;
+        precioTotal.textContent = "No disponible";
+        detallePrecio.textContent = "No se pudo confirmar la tarifa para estas fechas.";
+        mostrarMensaje(error.message, "error");
+    }
+
+    actualizarBoton();
 }
 
 cargarUsuario();
 cargarHabitacion();
 cargarFechas();
+actualizarTarifa();
+actualizarBoton();
 
-if (idUsuario && fechasDisponibles && Number.isInteger(idHabitacion) && idHabitacion > 0) {
-    botonConfirmar.disabled = false;
-}
+fechaIngreso.addEventListener("change", actualizarTarifa);
+fechaSalida.addEventListener("change", actualizarTarifa);
+
+document.querySelectorAll('input[name="metodo_pago"]').forEach((opcion) => {
+    opcion.addEventListener("change", () => {
+        document.querySelectorAll(".metodo-pago").forEach((metodo) => {
+            metodo.classList.toggle("seleccionado", metodo.querySelector("input").checked);
+        });
+    });
+});
 
 formulario.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -118,8 +213,19 @@ formulario.addEventListener("submit", async (event) => {
     const ingreso = fechaIngreso.value;
     const salida = fechaSalida.value;
 
-    if (salida <= ingreso) {
-        mensaje.textContent = "La fecha de salida debe ser posterior a la fecha de ingreso.";
+    if (!fechaValida(ingreso) || !fechaValida(salida) || salida <= ingreso) {
+        mostrarMensaje("La fecha de salida debe ser posterior a la fecha de ingreso.", "error");
+        return;
+    }
+
+    if (!habitacionVerificada) {
+        mostrarMensaje("Esperá a que se confirme la disponibilidad y el precio de la habitación.", "error");
+        return;
+    }
+
+    const metodoPago = formulario.querySelector('input[name="metodo_pago"]:checked')?.value;
+    if (!metodoPago) {
+        mostrarMensaje("Elegí un método de pago preferido.", "error");
         return;
     }
 
@@ -128,17 +234,18 @@ formulario.addEventListener("submit", async (event) => {
         id_habitacion: idHabitacion,
         fecha_ingreso: ingreso,
         fecha_salida: salida,
-        cantidad_huespedes: Number(document.getElementById("cantidadHuespedes").value)
+        cantidad_huespedes: Number(document.getElementById("cantidadHuespedes").value),
+        metodo_pago: metodoPago
     };
 
     try {
         const resultado = await enviarReserva(datosReserva);
 
-        mensaje.textContent = resultado.mensaje || "Reserva creada correctamente";
-        mensaje.classList.remove("error");
-        mensaje.classList.add("exito");
-        formulario.reset();
+        mostrarMensaje(resultado.mensaje || "Reserva creada correctamente", "exito");
+        reservaCreada = true;
+        botonConfirmar.textContent = "Reserva confirmada";
+        actualizarBoton();
     } catch (error) {
-        mensaje.textContent = error.message;
+        mostrarMensaje(error.message, "error");
     }
 });

@@ -72,8 +72,7 @@
     font-weight: 600;
 }
 
-.boton-secundario,
-.boton-reserva {
+.boton-secundario {
     display: inline-block;
     padding: 10px 14px;
     border: 1px solid #69c6ba;
@@ -88,8 +87,7 @@
     transition: background 0.2s ease, color 0.2s ease;
 }
 
-.boton-secundario:hover,
-.boton-reserva:hover {
+.boton-secundario:hover {
     background: #69c6ba;
     color: #fff;
 }
@@ -133,6 +131,40 @@
 
 .reserva-detalles strong {
     color: #333;
+}
+
+.boton-cancelar-reserva {
+    margin-top: 14px;
+    padding: 8px 12px;
+    border: 1px solid #d34d61;
+    border-radius: 7px;
+    background: #fff;
+    color: #b63d50;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.boton-cancelar-reserva:hover:not(:disabled) {
+    background: #d34d61;
+    color: #fff;
+}
+
+.boton-cancelar-reserva:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.cancelacion-mensaje {
+    margin: 10px 0 0;
+    color: #398f83;
+    font-size: 13px;
+}
+
+.cancelacion-mensaje.error {
+    color: #d34d61;
 }
 
 @media (max-width: 600px) {
