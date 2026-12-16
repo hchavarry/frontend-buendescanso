@@ -10,6 +10,7 @@
     <link rel="stylesheet" type="text/css" href="css/datepicker.css"/>
     <link rel="stylesheet" href="css/templatemo-style.css">
     <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
     <style>
       .filtros-resumen { background:#fff; padding:20px; border-radius:4px; margin-bottom:20px; overflow: visible; }
       .filtros-resumen .form-control { margin-bottom:10px; }
@@ -30,19 +31,23 @@
         <div class="tm-top-bar" id="tm-top-bar">
             <div class="container">
                 <div class="row">
-                    <nav class="navbar navbar-expand-lg narbar-light">
-                        <a class="navbar-brand mr-auto" href="index.html">
-                            <img src="img/logo_buen_descanso.png" id="logo" alt="Logo">
-                            El Buen descanso
+                    <nav class="navbar navbar-expand-lg navbar-light">
+                        <a class="navbar-brand mr-auto brand-logo" href="index.html">
+                            <img src="img/isotipo.png" alt="El Buen Descanso" class="brand-logo__img">
+                            <span class="brand-logo__text">
+                                <span class="brand-logo__title">El Buen Descanso</span>
+                                <span class="brand-logo__subtitle">Alojamientos en toda la Argentina</span>
+                            </span>
                         </a>
-                        <button type="button" id="nav-toggle" class="navbar-toggler collapsed" data-toggle="collapse" data-target="#mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <button type="button" id="nav-toggle" class="navbar-toggler collapsed" data-toggle="collapse"
+                            data-target="#mainNav" aria-expanded="false" aria-label="Toggle navigation">
                             <span class="navbar-toggler-icon"></span>
                         </button>
                         <div id="mainNav" class="collapse navbar-collapse tm-bg-white">
                             <ul class="navbar-nav ml-auto">
                                 <li class="nav-item"><a class="nav-link" href="index.html">inicio</a></li>
                                 <li class="nav-item"><a class="nav-link active" href="hoteles.html">hoteles</a></li>
-                                <li class="nav-item"><a class="nav-link" href="usuario.html" data-auth-link>Registrarse / Iniciar Sesion</a></li>
+                                <li class="nav-item"><a class="nav-link" href="usuario.html" data-auth-link><i class="fa fa-user-circle-o mr-1"></i>Registrarse / Iniciar Sesión</a></li>
                             </ul>
                         </div>
                     </nav>
@@ -86,15 +91,37 @@
                 </div>
             </section>
 
-            <footer class="tm-container-outer">
-                <h3 class="mb-0"> Integrantes: </h3>
-                <ul class="mb-0">
-                    <li>Martin Villafañe</li>
-                    <li>Hugo Chavarry</li>
-                    <li>Axel Ticona</li>
-                    <li>Ian Szczyrek</li>
-                    <li><a href="index.html">inicio</a></li>
-                </ul>
+            <footer class="tm-container-outer footer-sitio text-left">
+                <div class="footer-contenido">
+                    <div class="row align-items-start">
+                        <div class="col-md-7 mb-3 mb-md-0">
+                            <h6 class="footer-titulo">El Buen Descanso</h6>
+                            <p class="footer-texto">
+                                Plataforma web para buscar, comparar y reservar alojamiento en hoteles de toda la
+                                Argentina de manera rápida y sencilla.
+                            </p>
+                            <p class="footer-texto mb-0">
+                                <strong>Introducción al Desarrollo de Software (TB022)</strong> &middot; FIUBA &middot;
+                                2026
+                            </p>
+                        </div>
+
+                        <div class="col-md-4 offset-md-1">
+                            <h6 class="footer-titulo">Integrantes</h6>
+                            <ul class="footer-lista">
+                                <li>Martin Villafañe</li>
+                                <li>Hugo Chavarry</li>
+                                <li>Axel Ticona</li>
+                                <li>Ian Szczyrek</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center">
+                        <span>&copy; 2026 El Buen Descanso. Todos los derechos reservados.</span>
+                        <span>Trabajo Práctico Final</span>
+                    </div>
+                </div>
             </footer>
         </div>
     </div>
