@@ -13,11 +13,20 @@ function leerFiltro() {
   let guardado = null;
   try { guardado = JSON.parse(sessionStorage.getItem(STORAGE_KEY)); } catch {}
 
+  let servicios = [];
+  const serviciosParam = params.get("servicios");
+  if (serviciosParam) {
+    servicios = serviciosParam.split(",").map((s) => s.trim()).filter(Boolean);
+  } else if (guardado?.servicios && Array.isArray(guardado.servicios)) {
+    servicios = guardado.servicios;
+  }
+
   return {
     destino: params.get("destino") ?? guardado?.destino ?? "",
     fecha_ingreso: params.get("fecha_ingreso") ?? guardado?.fecha_ingreso ?? "",
     fecha_salida: params.get("fecha_salida") ?? guardado?.fecha_salida ?? "",
     camas: params.get("camas") ?? guardado?.camas ?? "",
+    servicios,
   };
 }
 
@@ -67,6 +76,11 @@ function completarFormulario(filtro) {
     if (String(filtro.camas) === String(i)) opt.selected = true;
     selectCamas.appendChild(opt);
   }
+
+  const checks = document.querySelectorAll('input[name="servicios"]');
+  checks.forEach((c) => {
+    c.checked = (filtro.servicios || []).includes(c.value);
+  });
 
   const ingreso = document.getElementById("filtro-ingreso");
   const salida = document.getElementById("filtro-salida");
@@ -193,6 +207,7 @@ function renderHotelesSinDisponibilidad(grupos, filtro) {
   if (filtro.fecha_ingreso) params.set("fecha_ingreso", filtro.fecha_ingreso);
   if (filtro.fecha_salida) params.set("fecha_salida", filtro.fecha_salida);
   if (filtro.camas) params.set("camas", filtro.camas);
+  if (filtro.servicios && filtro.servicios.length) params.set("servicios", filtro.servicios.join(","));
   const qs = params.toString();
 
   for (const hotel of grupos) {
@@ -234,6 +249,7 @@ function renderHoteles(grupos, filtro) {
   if (filtro.fecha_ingreso) params.set("fecha_ingreso", filtro.fecha_ingreso);
   if (filtro.fecha_salida) params.set("fecha_salida", filtro.fecha_salida);
   if (filtro.camas) params.set("camas", filtro.camas);
+  if (filtro.servicios && filtro.servicios.length) params.set("servicios", filtro.servicios.join(","));
   const qs = params.toString();
 
   for (const hotel of grupos) {
@@ -279,6 +295,7 @@ async function buscarYMostrar(filtro) {
   if (filtro.fecha_ingreso) params.set("fecha_ingreso", filtro.fecha_ingreso);
   if (filtro.fecha_salida) params.set("fecha_salida", filtro.fecha_salida);
   if (filtro.camas) params.set("camas", filtro.camas);
+  if (filtro.servicios && filtro.servicios.length) params.set("servicios", filtro.servicios.join(","));
   const qs = params.toString();
   history.replaceState(null, "", `hoteles.html${qs ? "?" + qs : ""}`);
 
@@ -298,6 +315,17 @@ async function buscarYMostrar(filtro) {
           normalizarTexto(h.ciudad).includes(d) ||
           normalizarTexto(h.provincia).includes(d)
         );
+      }
+      if (filtro.servicios && filtro.servicios.length) {
+        hoteles = hoteles.filter((h) => {
+          const txt = normalizarTexto((h.servicios || "") + " " + (h.descripcion || ""));
+          return filtro.servicios.every((s) => {
+            let sv = normalizarTexto(s);
+            if (sv === "vistas") sv = "vista";
+            if (sv === "wi-fi") sv = "wifi";
+            return txt.includes(sv);
+          });
+        });
       }
       const grupos = hoteles.map(h => ({
         id_hotel: h.id_hotel,
@@ -357,6 +385,17 @@ async function buscarYMostrar(filtro) {
             normalizarTexto(h.provincia).includes(d)
           );
         }
+        if (filtro.servicios && filtro.servicios.length) {
+          hoteles = hoteles.filter((h) => {
+            const txt = normalizarTexto((h.servicios || "") + " " + (h.descripcion || ""));
+            return filtro.servicios.every((s) => {
+              let sv = normalizarTexto(s);
+              if (sv === "vistas") sv = "vista";
+              if (sv === "wi-fi") sv = "wifi";
+              return txt.includes(sv);
+            });
+          });
+        }
         const grupos = hoteles.map(h => ({
           id_hotel: h.id_hotel, nombre: h.nombre, ciudad: h.ciudad, provincia: h.provincia,
           direccion: h.direccion, categoria: h.categoria, foto_url: h.foto_url,
@@ -396,11 +435,13 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("form-filtros").addEventListener("submit", (e) => {
     e.preventDefault();
     const camasRaw = document.getElementById("filtro-camas").value;
+    const servicios = Array.from(document.querySelectorAll('input[name="servicios"]:checked')).map((c) => c.value);
     const nuevo = {
       destino: document.getElementById("filtro-destino").value.trim(),
       fecha_ingreso: document.getElementById("filtro-ingreso").value,
       fecha_salida: document.getElementById("filtro-salida").value,
       camas: (camasRaw && camasRaw !== "0") ? camasRaw : "",
+      servicios,
     };
     buscarYMostrar(nuevo);
   });
