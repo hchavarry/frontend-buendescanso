@@ -58,7 +58,11 @@ formRegistro.addEventListener("submit", async (event) => {
         const resultado = await respuesta.json();
 
         if (!respuesta.ok) {
-            throw new Error("no se pudo registrar el usuario");
+            const mensajeError = respuesta.status === 409
+                ? "El usuario ya está registrado"
+                : resultado.error || "No se pudo registrar el usuario";
+
+            throw new Error(mensajeError);
         }
 
         mensaje.textContent = resultado.mensaje;
