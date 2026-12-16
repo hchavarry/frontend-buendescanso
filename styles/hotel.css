@@ -120,3 +120,75 @@
         border-left: 1px solid #eceff2;
     }
 }
+.servicios {
+    appearance: none;
+    -webkit-appearance: none;
+    box-sizing: border-box;
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border: 2px solid #69c6ba;
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+    transition: background-color .2s, border-color .2s;
+}
+
+.servicios:checked {
+    border-color: #69c6ba;
+    background-color: #69c6ba;
+}
+
+.servicios:checked::after {
+    content: "";
+    display: block;
+    width: 5px;
+    height: 9px;
+    margin: 1px 0 0 5px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.servicios-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.servicios-group {
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+}
+
+.servicios-group legend {
+    width: auto;
+    margin: 0 0 7px;
+    color: #555;
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.filtros-resumen .servicios-group { padding: 0; }
+      .filtros-resumen .servicios-list { width: 100%; }
+      .filtros-resumen .servicios-list label {
+        min-height: 44px;
+        width: 100%;
+        padding: 10px 12px;
+}
+.filtros-resumen .servicios-list label:has(.servicios:checked) {
+        border-color: #69c6ba;
+        background: #edf8f6;
+        color: #006b5e;
+        box-shadow: 0 0 0 1px rgba(105, 198, 186, .25);
+}
+@media (max-width: 767px) {
+        .filtros-resumen .servicios-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+        .filtros-resumen .servicios-list { grid-template-columns: 1fr; }
+}
